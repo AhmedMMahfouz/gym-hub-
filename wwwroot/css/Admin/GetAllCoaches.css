@@ -1,0 +1,507 @@
+﻿
+/* ==============================
+   Manage Coaches - Gym Hub
+============================== */
+
+.manage-coaches-page {
+    width: 100%;
+    padding-bottom: 40px;
+    color: #111a35;
+}
+
+/* ==============================
+   Page Header
+============================== */
+
+.coaches-page-header {
+    background: linear-gradient(120deg, #111a35, #2457e6);
+    border-radius: 18px;
+    padding: 35px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
+    margin-bottom: 40px;
+}
+
+.page-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    color: #dce6ff;
+    margin-bottom: 14px;
+}
+
+.coaches-page-header h1 {
+    font-size: 30px;
+    font-weight: 750;
+    margin: 0 0 12px;
+}
+
+.coaches-page-header p {
+    color: #dce4ff;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.header-icon {
+    width: 100px;
+    height: 100px;
+    border-radius: 25px;
+    background: rgba(255,255,255,.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+    .header-icon i {
+        font-size: 48px;
+        color: #fff;
+    }
+
+/* ==============================
+   Coaches Sections
+============================== */
+
+.coaches-section {
+    width: 100%;
+    margin-bottom: 45px;
+}
+
+.inactive-section {
+    padding-top: 35px;
+    border-top: 1px solid #e8ecf3;
+}
+
+/* ==============================
+   Section Heading
+============================== */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+    .section-heading h2 {
+        color: #111a35;
+        font-size: 21px;
+        font-weight: 750;
+        margin: 7px 0;
+    }
+
+    .section-heading p {
+        font-size: 13px;
+        color: #8490a5;
+        margin: 0;
+    }
+
+.section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.1px;
+}
+
+.active-label {
+    color: #169b62;
+}
+
+.inactive-label {
+    color: #2457e6;
+}
+
+/* ==============================
+   Coaches Count
+============================== */
+
+.coaches-count {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.active-count {
+    background: #e9f9f1;
+    color: #169b62;
+}
+
+.inactive-count {
+    background: #edf2ff;
+    color: #2457e6;
+}
+
+/* ==============================
+   Coaches Grid
+============================== */
+
+.coaches-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* ==============================
+   Coach Card
+============================== */
+
+.coach-card {
+    background: #fff;
+    border: 1px solid #e8ecf3;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(17, 26, 53, .035);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+    .coach-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 28px rgba(17, 26, 53, .09);
+    }
+
+/* ==============================
+   Coach Image
+============================== */
+
+.coach-card-image {
+    height: 205px;
+    position: relative;
+    background: #edf2ff;
+    overflow: hidden;
+}
+
+    .coach-card-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform .35s ease;
+    }
+
+.coach-card:hover .coach-card-image img {
+    transform: scale(1.04);
+}
+
+.coach-image-placeholder {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2457e6;
+}
+
+    .coach-image-placeholder i {
+        font-size: 75px;
+    }
+
+/* ==============================
+   Coach Status
+============================== */
+
+.coach-status {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    background: rgba(255,255,255,.95);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(0,0,0,.07);
+}
+
+    .coach-status span {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+    }
+
+.status-active {
+    color: #169b62;
+}
+
+    .status-active span {
+        background: #20b978;
+    }
+
+.status-inactive {
+    color: #2457e6;
+}
+
+    .status-inactive span {
+        background: #2457e6;
+    }
+
+/* ==============================
+   Card Body
+============================== */
+
+.coach-card-body {
+    padding: 21px;
+}
+
+.coach-name {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 13px;
+}
+
+    .coach-name h3 {
+        font-size: 18px;
+        font-weight: 750;
+        color: #111a35;
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+.coach-id {
+    color: #8490a5;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    padding-top: 4px;
+}
+
+/* ==============================
+   Experience
+============================== */
+
+.coach-experience {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #2457e6;
+    background: #edf2ff;
+    width: fit-content;
+    max-width: 100%;
+    padding: 8px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 650;
+    margin-bottom: 16px;
+}
+
+    .coach-experience i {
+        font-size: 15px;
+    }
+
+/* ==============================
+   Bio
+============================== */
+
+.coach-bio {
+    min-height: 65px;
+    margin-bottom: 15px;
+}
+
+    .coach-bio p {
+        color: #8490a5;
+        font-size: 13px;
+        line-height: 1.8;
+        margin: 0;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+    }
+
+/* ==============================
+   Certification
+============================== */
+
+.certification-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px;
+    background: #f8faff;
+    border: 1px solid #e8ecf3;
+    border-radius: 9px;
+    color: #2457e6;
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: .2s ease;
+    margin-bottom: 18px;
+}
+
+    .certification-link i:first-child {
+        font-size: 17px;
+    }
+
+    .certification-link i:last-child {
+        margin-left: auto;
+    }
+
+    .certification-link:hover {
+        background: #edf2ff;
+        border-color: #cddaff;
+    }
+
+.certification-missing {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    background: #fff8eb;
+    border-radius: 9px;
+    color: #bd8427;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+/* ==============================
+   Card Actions
+============================== */
+
+.coach-card-actions {
+    border-top: 1px solid #e8ecf3;
+    padding-top: 17px;
+}
+
+    .coach-card-actions form {
+        margin: 0;
+    }
+
+/* Deactivate Button */
+
+.deactivate-btn,
+.activate-btn {
+    width: 100%;
+    min-height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.deactivate-btn {
+    background: #fff1f2;
+    border: 1px solid #ffe0e3;
+    color: #dc3545;
+}
+
+    .deactivate-btn:hover {
+        background: #dc3545;
+        border-color: #dc3545;
+        color: #fff;
+    }
+
+    .deactivate-btn i,
+    .activate-btn i {
+        font-size: 17px;
+    }
+
+/* Reactivate Button */
+
+.activate-btn {
+    background: #edf2ff;
+    border: 1px solid #dce6ff;
+    color: #2457e6;
+}
+
+    .activate-btn:hover {
+        background: #2457e6;
+        border-color: #2457e6;
+        color: #fff;
+    }
+
+/* ==============================
+   Empty State
+============================== */
+
+.empty-coaches {
+    background: #fff;
+    border: 1px solid #e8ecf3;
+    border-radius: 16px;
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.empty-icon {
+    width: 75px;
+    height: 75px;
+    border-radius: 20px;
+    background: #edf2ff;
+    color: #2457e6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+    .empty-icon i {
+        font-size: 34px;
+    }
+
+.empty-coaches h3 {
+    color: #111a35;
+    font-size: 19px;
+    font-weight: 750;
+    margin-bottom: 9px;
+}
+
+.empty-coaches p {
+    color: #8490a5;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* ==============================
+   Responsive
+============================== */
+
+@media (max-width: 1200px) {
+    .coaches-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .coaches-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .coaches-page-header {
+        padding: 28px 22px;
+    }
+
+        .coaches-page-header h1 {
+            font-size: 24px;
+        }
+
+    .header-icon {
+        display: none;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

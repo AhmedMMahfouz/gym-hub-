@@ -1,0 +1,189 @@
+wwwroot\Assets\Image\Article\d8234a47-164e-4000-bdba-1d86cda66e94.webp
+wwwroot\Assets\Image\Certificates\17969d18-35b6-44c1-9889-a1a396919bdd.png
+wwwroot\Assets\Image\Certificates\368c7a0b-6974-48b7-b9ce-07dff7a134e4.jpg
+wwwroot\Assets\Image\Certificates\3a86525a-b4dc-446a-9e09-ae5b81ec7027.jpg
+wwwroot\Assets\Image\Certificates\3b005211-5d60-4b24-a078-4b4ece6385de.jpg
+wwwroot\Assets\Image\Certificates\7283d3cf-7e8d-4bc4-8445-7006e2f36eab.jpg
+wwwroot\Assets\Image\Certificates\89e06e41-e915-4a0c-8434-c7b2b37c5718.png
+wwwroot\Assets\Image\Certificates\b2f7035b-b1ca-49d8-b8a0-4f987e95879a.jpg
+wwwroot\Assets\Image\Default\Article_Default.jpeg
+wwwroot\Assets\Image\Logo\GymLogo.png
+wwwroot\Assets\Image\Users\96546c01-c946-41ba-9e5e-a05bd997455f.png
+wwwroot\Assets\Image\Users\a7689e74-0afa-4e43-812b-c2714132f4d5.jpg
+wwwroot\css\Admin\applications.css
+wwwroot\css\Admin\Dashboard.css
+wwwroot\css\Admin\GetAllCoaches.css
+wwwroot\css\Admin\Layout.css
+wwwroot\css\Article\CreateArticle.css
+wwwroot\css\Article\Details.css
+wwwroot\css\Authentication\AuthLayout.css
+wwwroot\css\Authentication\check-mail.css
+wwwroot\css\coach-application.css
+wwwroot\css\Coach\ActiveTrainees.css
+wwwroot\css\Coach\Index.css
+wwwroot\css\Coach\Layout.css
+wwwroot\css\Coach\MyArticle.css
+wwwroot\css\Coach\PendingSubscription.css
+wwwroot\css\Coach\PersonalDetails.css
+wwwroot\css\Feedback\AddFeedback.css
+wwwroot\css\forget-password.css
+wwwroot\css\Home\HomeLayout.css
+wwwroot\css\Home\Index.css
+wwwroot\css\site.css
+wwwroot\css\Trainee\Dashboard.css
+wwwroot\css\Trainee\ExploreCoaches.css
+wwwroot\css\Trainee\PersonalDetails.css
+wwwroot\css\Trainee\subscribe-coach.css
+wwwroot\css\Trainee\UpdatePersonalDetails.css
+wwwroot\js\site.js
+wwwroot\lib\bootstrap-icons\bootstrap-icons.svg
+wwwroot\lib\bootstrap-icons\font\bootstrap-icons.min.css
+wwwroot\lib\bootstrap-icons\font\fonts\bootstrap-icons.woff
+wwwroot\lib\bootstrap-icons\font\fonts\bootstrap-icons.woff2
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.min.js.map
+wwwroot\lib\bootstrap\LICENSE
+wwwroot\lib\jquery-validation-unobtrusive\dist\jquery.validate.unobtrusive.js
+wwwroot\lib\jquery-validation-unobtrusive\dist\jquery.validate.unobtrusive.min.js
+wwwroot\lib\jquery-validation-unobtrusive\LICENSE.txt
+wwwroot\lib\jquery-validation\dist\additional-methods.js
+wwwroot\lib\jquery-validation\dist\additional-methods.min.js
+wwwroot\lib\jquery-validation\dist\jquery.validate.js
+wwwroot\lib\jquery-validation\dist\jquery.validate.min.js
+wwwroot\lib\jquery-validation\LICENSE.md
+wwwroot\lib\jquery\dist\jquery.js
+wwwroot\lib\jquery\dist\jquery.min.js
+wwwroot\lib\jquery\dist\jquery.min.map
+wwwroot\lib\jquery\dist\jquery.slim.js
+wwwroot\lib\jquery\dist\jquery.slim.min.js
+wwwroot\lib\jquery\dist\jquery.slim.min.map
+wwwroot\lib\jquery\LICENSE.txt
+D:\web app training\Gym Hub\Gym Hub\wwwroot\css\Admin\Dashboard.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\css\Admin\GetAllCoaches.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\css\Admin\Layout.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\css\Article\CreateArticle.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\css\Article\Details.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\css\Authentication\AuthLayout.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\css\Authentication\check-mail.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\css\coach-application.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\css\Coach\ActiveTrainees.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\css\Coach\Index.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\css\Coach\Layout.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\css\Coach\MyArticle.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\css\Coach\PendingSubscription.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\css\Coach\PersonalDetails.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\css\Feedback\AddFeedback.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\css\forget-password.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\css\Home\HomeLayout.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\css\Home\Index.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\css\site.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\css\Trainee\Dashboard.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\css\Trainee\ExploreCoaches.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\css\Trainee\PersonalDetails.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\css\Trainee\subscribe-coach.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\css\Trainee\UpdatePersonalDetails.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\js\site.js
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap-icons\bootstrap-icons.svg
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap-icons\font\bootstrap-icons.min.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css.map
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css.map
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css.map
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css.map
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css.map
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css.map
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css.map
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css.map
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css.map
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css.map
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css.map
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap.css.map
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap.min.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap.min.css.map
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css.map
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css.map
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js.map
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js.map
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js.map
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js.map
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\js\bootstrap.js
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\js\bootstrap.js.map
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\js\bootstrap.min.js
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\bootstrap\dist\js\bootstrap.min.js.map
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\jquery-validation-unobtrusive\dist\jquery.validate.unobtrusive.js
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\jquery-validation-unobtrusive\dist\jquery.validate.unobtrusive.min.js
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\jquery-validation-unobtrusive\LICENSE.txt
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\jquery-validation\dist\additional-methods.js
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\jquery-validation\dist\additional-methods.min.js
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\jquery-validation\dist\jquery.validate.js
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\jquery-validation\dist\jquery.validate.min.js
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\jquery-validation\LICENSE.md
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\jquery\dist\jquery.js
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\jquery\dist\jquery.min.js
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\jquery\dist\jquery.min.map
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\jquery\dist\jquery.slim.js
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\jquery\dist\jquery.slim.min.js
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\jquery\dist\jquery.slim.min.map
+D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\jquery\LICENSE.txt
+D:\web app training\Gym Hub\Gym Hub\wwwroot\css\Admin\applications.css

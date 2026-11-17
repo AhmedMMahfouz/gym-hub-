@@ -1,0 +1,333 @@
+﻿@using Gym_Hub.Setting
+@model IEnumerable<Gym_Hub.ViewModels.Trainee.ExploreCoachesViewModel>
+
+@{
+    ViewData["Title"] = "Manage Coaches";
+    Layout = "_AdminLayout";
+
+    var activeCoaches = Model.Where(c => c.IsActive).ToList();
+    var inactiveCoaches = Model.Where(c => !c.IsActive).ToList();
+}
+
+<link rel="stylesheet"
+      href="~/css/Admin/GetAllCoaches.css"
+      asp-append-version="true" />
+
+<div class="manage-coaches-page">
+
+    <!-- Page Header -->
+    <section class="coaches-page-header">
+        <div>
+            <span class="page-eyebrow">
+                <i class="bi bi-people-fill"></i>
+                ADMIN MANAGEMENT
+            </span>
+
+            <h1>Manage Coaches</h1>
+
+            <p>
+                Review coach profiles, check their certifications
+                and manage their account status.
+            </p>
+        </div>
+
+        <div class="header-icon">
+            <i class="bi bi-person-badge"></i>
+        </div>
+    </section>
+
+
+    <!-- =========================
+         ACTIVE COACHES
+    ========================== -->
+
+    <section class="coaches-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-label active-label">
+                    <i class="bi bi-check-circle-fill"></i>
+                    ACTIVE ACCOUNTS
+                </span>
+
+                <h2>Active Coaches</h2>
+
+                <p>
+                    Manage all currently active coaches on Gym Hub.
+                </p>
+            </div>
+
+            <div class="coaches-count active-count">
+                <i class="bi bi-people-fill"></i>
+                <span>@activeCoaches.Count() Coaches</span>
+            </div>
+        </div>
+
+        @if (activeCoaches.Any())
+        {
+            <div class="coaches-grid">
+
+                @foreach (var coach in activeCoaches)
+                {
+                    <article class="coach-card">
+
+                        <!-- Image -->
+                        <div class="coach-card-image">
+
+                            @if (!string.IsNullOrWhiteSpace(coach.ImageUrl))
+                            {
+                                <img src="@ConstantClass.ProfileImagePath/@coach.ImageUrl"
+                                     alt="@coach.Name"
+                                     loading="lazy" />
+                            }
+                            else
+                            {
+                                <div class="coach-image-placeholder">
+                                    <i class="bi bi-person-fill"></i>
+                                </div>
+                            }
+
+                            <span class="coach-status status-active">
+                                <span></span>
+                                Active Coach
+                            </span>
+
+                        </div>
+
+                        <!-- Information -->
+                        <div class="coach-card-body">
+
+                            <div class="coach-name">
+                                <h3>@coach.Name</h3>
+
+                                <span class="coach-id">
+                                    ID: #@coach.id
+                                </span>
+                            </div>
+
+                            <div class="coach-experience">
+                                <i class="bi bi-award"></i>
+                                <span>@coach.Experance</span>
+                            </div>
+
+                            <div class="coach-bio">
+                                <p>
+                                    @(string.IsNullOrWhiteSpace(coach.Bio)
+                                        ? "No biography provided."
+                                        : coach.Bio)
+                                </p>
+                            </div>
+
+                            <!-- Certification -->
+                            @if (!string.IsNullOrWhiteSpace(coach.CertificationUrl))
+                            {
+                                <a href="@ConstantClass.CertificationImagePath/@coach.CertificationUrl"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="certification-link">
+
+                                    <i class="bi bi-file-earmark-check"></i>
+                                    View Certification
+                                    <i class="bi bi-box-arrow-up-right"></i>
+
+                                </a>
+                            }
+                            else
+                            {
+                                <div class="certification-missing">
+                                    <i class="bi bi-exclamation-circle"></i>
+                                    No certification uploaded
+                                </div>
+                            }
+
+                            <!-- Deactivate -->
+                            <div class="coach-card-actions">
+
+                                <form asp-controller="Admin"
+                                      asp-action="DeactivateCoach"
+                                      asp-route-id="@coach.id"
+                                      method="post"
+                                      onsubmit="return confirm('Are you sure you want to deactivate this coach?');">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <button type="submit" class="deactivate-btn">
+                                        <i class="bi bi-person-x"></i>
+                                        Deactivate Coach
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+                    </article>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="empty-coaches">
+                <div class="empty-icon">
+                    <i class="bi bi-person-check"></i>
+                </div>
+
+                <h3>No Active Coaches</h3>
+
+                <p>
+                    There are currently no active coaches.
+                </p>
+            </div>
+        }
+
+    </section>
+
+
+    <!-- =========================
+         INACTIVE COACHES
+    ========================== -->
+
+    <section class="coaches-section inactive-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-label inactive-label">
+                    <i class="bi bi-pause-circle-fill"></i>
+                    INACTIVE ACCOUNTS
+                </span>
+
+                <h2>Inactive Coaches</h2>
+
+                <p>
+                    Review deactivated coaches and reactivate their accounts.
+                </p>
+            </div>
+
+            <div class="coaches-count inactive-count">
+                <i class="bi bi-people-fill"></i>
+                <span>@inactiveCoaches.Count() Coaches</span>
+            </div>
+        </div>
+
+        @if (inactiveCoaches.Any())
+        {
+            <div class="coaches-grid">
+
+                @foreach (var coach in inactiveCoaches)
+                {
+                    <article class="coach-card">
+
+                        <!-- Image -->
+                        <div class="coach-card-image">
+
+                            @if (!string.IsNullOrWhiteSpace(coach.ImageUrl))
+                            {
+                                <img src="@ConstantClass.ProfileImagePath/@coach.ImageUrl"
+                                     alt="@coach.Name"
+                                     loading="lazy" />
+                            }
+                            else
+                            {
+                                <div class="coach-image-placeholder">
+                                    <i class="bi bi-person-fill"></i>
+                                </div>
+                            }
+
+                            <span class="coach-status status-inactive">
+                                <span></span>
+                                Inactive Coach
+                            </span>
+
+                        </div>
+
+                        <!-- Information -->
+                        <div class="coach-card-body">
+
+                            <div class="coach-name">
+                                <h3>@coach.Name</h3>
+
+                                <span class="coach-id">
+                                    ID: #@coach.id
+                                </span>
+                            </div>
+
+                            <div class="coach-experience">
+                                <i class="bi bi-award"></i>
+                                <span>@coach.Experance</span>
+                            </div>
+
+                            <div class="coach-bio">
+                                <p>
+                                    @(string.IsNullOrWhiteSpace(coach.Bio)
+                                        ? "No biography provided."
+                                        : coach.Bio)
+                                </p>
+                            </div>
+
+                            <!-- Certification -->
+                            @if (!string.IsNullOrWhiteSpace(coach.CertificationUrl))
+                            {
+                                <a href="@ConstantClass.CertificationImagePath/@coach.CertificationUrl"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="certification-link">
+
+                                    <i class="bi bi-file-earmark-check"></i>
+                                    View Certification
+                                    <i class="bi bi-box-arrow-up-right"></i>
+
+                                </a>
+                            }
+                            else
+                            {
+                                <div class="certification-missing">
+                                    <i class="bi bi-exclamation-circle"></i>
+                                    No certification uploaded
+                                </div>
+                            }
+
+                            <!-- Reactivate -->
+                            <div class="coach-card-actions">
+
+                                <form asp-controller="Admin"
+                                      asp-action="ActivateCoach"
+                                      asp-route-id="@coach.id"
+                                      method="post"
+                                      onsubmit="return confirm('Are you sure you want to reactivate this coach?');">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <button type="submit" class="activate-btn">
+                                        <i class="bi bi-person-check"></i>
+                                        Reactivate Coach
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+                    </article>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="empty-coaches">
+                <div class="empty-icon">
+                    <i class="bi bi-person-check"></i>
+                </div>
+
+                <h3>No Inactive Coaches</h3>
+
+                <p>
+                    All registered coaches are currently active.
+                </p>
+            </div>
+        }
+
+    </section>
+
+</div>

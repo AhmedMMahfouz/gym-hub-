@@ -1,0 +1,146 @@
+﻿@model Gym_Hub.ViewModels.Admin.DashBoardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "_AdminLayout"; 
+}
+<link rel="stylesheet"
+      href="~/css/Admin/Dashboard.css "
+      asp-append-version="true" />
+<div class="admin-dashboard">
+
+    <!-- Header -->
+    <div class="dashboard-header">
+        <div>
+            <span class="dashboard-eyebrow">GYM HUB ADMINISTRATION</span>
+            <h2>Dashboard Overview</h2>
+            <p>Here's an overview of your platform statistics.</p>
+        </div>
+
+        <div class="dashboard-date">
+            <i class="bi bi-calendar3"></i>
+            @DateTime.Now.ToString("MMMM dd, yyyy")
+        </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="dashboard-stats">
+
+        <!-- Total Users -->
+        <div class="stat-card">
+            <div class="stat-icon blue">
+                <i class="bi bi-people-fill"></i>
+            </div>
+            <div class="stat-info">
+                <span>Total Users</span>
+                <h3>@Model.TotalUser.ToString("N0")</h3>
+                <small>All registered users</small>
+            </div>
+        </div>
+        <!-- Total confirmed Users -->
+        <div class="stat-card">
+            <div class="stat-icon blue">
+                <i class="bi bi-person-check-fill"></i>
+            </div>
+            <div class="stat-info">
+                <span>Confirmed Users</span>
+                <h3>@Model.TotalConfirmedUser.ToString("N0")</h3>
+                <small>All Confirmed users</small>
+            </div>
+        </div>
+
+        <!-- Total Coaches -->
+        <div class="stat-card">
+            <div class="stat-icon purple">
+                <i class="bi bi-person-badge-fill"></i>
+            </div>
+            <div class="stat-info">
+                <span>Total Coaches</span>
+                <h3>@Model.ToTalCoaches.ToString("N0")</h3>
+                <small>Registered coaches</small>
+            </div>
+        </div>
+        <!-- active Coaches -->
+        <div class="stat-card">
+            <div class="stat-icon purple">
+                <i class="bi bi-person-workspace"></i>
+            </div>
+            <div class="stat-info">
+                <span>Total Active Coaches</span>
+                <h3>@Model.ActiveCoach.ToString("N0")</h3>
+                <small>Active coaches</small>
+            </div>
+        </div>
+
+       
+        <div class="stat-card">
+            <div class="stat-icon green">
+                <i class="bi bi-person-arms-up"></i>
+
+            </div>
+            <div class="stat-info">
+                <span>Total Confirmed Trainees</span>
+                <h3>@(
+                        (Model.TotalActiveTrainee - Model.ToTalCoaches).ToString("N0")
+                )</h3>
+                <small>Confirmed trainees</small>
+            </div>
+        </div>
+
+        <!-- Active Subscriptions -->
+        <div class="stat-card">
+            <div class="stat-icon orange">
+                <i class="bi bi-calendar2-check-fill"></i>
+            </div>
+            <div class="stat-info">
+                <span>Active Subscriptions</span>
+                <h3>@Model.TotalActiveSubscriptions.ToString("N0")</h3>
+                <small>Currently active</small>
+            </div>
+        </div>
+
+        <!-- Pending Applications -->
+        <div class="stat-card">
+            <div class="stat-icon red">
+                <i class="bi bi-hourglass-split"></i>
+            </div>
+            <div class="stat-info">
+                <span>Pending Applications</span>
+                <h3>@Model.PendingApplications.ToString("N0")</h3>
+                <small>Awaiting review</small>
+            </div>
+        </div>
+
+        <!-- Total Applications -->
+        <div class="stat-card">
+            <div class="stat-icon cyan">
+                <i class="bi bi-file-earmark-person-fill"></i>
+            </div>
+            <div class="stat-info">
+                <span>Total Applications</span>
+                <h3>@Model.TotalApplications.ToString("N0")</h3>
+                <small>All coach applications</small>
+            </div>
+        </div>
+
+        <!-- Total Articles -->
+        <div class="stat-card">
+            <div class="stat-icon navy">
+                <i class="bi bi-journal-richtext"></i>
+            </div>
+            <div class="stat-info">
+                <span>Total Articles</span>
+                <h3>@Model.TotalArticles.ToString("N0")</h3>
+                <small>Published articles</small>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer Note -->
+    <div class="dashboard-footer">
+        <i class="bi bi-shield-check"></i>
+        <span>Gym Hub platform statistics</span>
+    </div>
+
+</div>

@@ -1,0 +1,203 @@
+﻿@using Gym_Hub.ViewModels.CoachApplications
+@model CoachApplicationViewModel
+@{
+    ViewData["Title"] = "Apply to Become a Coach";
+    Layout = "_Layout";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/coach-application.css" />
+}
+
+<div class="coach-application-page">
+
+    <div class="coach-application-card">
+
+        <!-- Left Illustration Section -->
+        <div class="coach-illustration">
+
+            <div class="coach-illustration-content">
+
+                <span class="coach-eyebrow">
+                    GYM HUB COMMUNITY
+                </span>
+
+                <h2>
+                    Turn Your Passion
+                    Into Your Profession.
+                </h2>
+
+                <p>
+                    Share your experience, inspire others,
+                    and become part of our coaching community.
+                </p>
+                <div class="coach-character">
+                    <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61"
+                            alt="Fitness coach wearing a training outfit"
+                            class="coach-character-image" />
+                </div>
+                
+                <div class="coach-illustration-footer">
+                    <i class="bi bi-patch-check-fill"></i>
+                    <span>Build your coaching journey with us</span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Right Form Section -->
+        <div class="coach-form-section">
+
+            <div class="coach-form-header">
+
+                <span class="coach-form-label">
+                    COACH APPLICATION
+                </span>
+
+                <h1>Become a Coach</h1>
+
+                <p>
+                    Tell us about your experience and qualifications.
+                    Our team will review your application.
+                </p>
+
+            </div>
+
+            <form asp-controller="CoachApplication"
+                  asp-action="Application"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger small mb-3">
+                </div>
+
+                <!-- Experience -->
+                <div class="coach-form-group">
+
+                    <label asp-for="Bio" class="form-label">
+                        Introduce Your Self 
+                    </label>
+
+                    <textarea asp-for="Bio"
+                              class="form-control"
+                              rows="3"
+                              placeholder="Introduce Your Self ..."></textarea>
+
+                    <span asp-validation-for="Bio"
+                          class="text-danger small"></span>
+
+                </div>
+                <div class="coach-form-group">
+
+                    <label asp-for="Experience" class="form-label">
+                        Professional Experience
+                    </label>
+
+                    <textarea asp-for="Experience"
+                              class="form-control"
+                              rows="3"
+                              placeholder="Describe your coaching experience..."></textarea>
+
+                    <span asp-validation-for="Experience"
+                          class="text-danger small"></span>
+
+                </div>
+
+                <!-- Qualifications -->
+                <div class="coach-form-group">
+
+                    <label asp-for="Qualifications" class="form-label">
+                        Qualifications
+                    </label>
+
+                    <textarea asp-for="Qualifications"
+                              class="form-control"
+                              rows="3"
+                              placeholder="Mention your certificates, courses, and qualifications..."></textarea>
+
+                    <span asp-validation-for="Qualifications"
+                          class="text-danger small"></span>
+
+                </div>
+
+                <!-- Certificate -->
+                <div class="coach-form-group">
+
+                    <label asp-for="Certificate" class="form-label">
+                        Upload Certificate
+                        <span class="optional-label">(Optional)</span>
+                    </label>
+
+                    <input asp-for="Certificate"
+                           type="file"
+                           class="form-control"
+                           accept=".pdf,.jpg,.jpeg,.png" />
+
+                    <div class="form-text">
+                        Accepted formats: PDF, JPG, JPEG, PNG.
+                    </div>
+
+                    <span asp-validation-for="Certificate"
+                          class="text-danger small"></span>
+
+                </div>
+
+                <!-- Certification Grade -->
+                <div class="coach-form-group">
+
+                    <label asp-for="CertificationGrade" class="form-label">
+                        Certification Grade
+                    </label>
+
+                    <input asp-for="CertificationGrade"
+                           class="form-control"
+                           placeholder="Enter your certification grade" />
+
+                    <span asp-validation-for="CertificationGrade"
+                          class="text-danger small"></span>
+
+                </div>
+
+                <!-- Description -->
+                <div class="coach-form-group">
+
+                    <label asp-for="Description" class="form-label">
+                        Additional Information
+                    </label>
+
+                    <textarea asp-for="Description"
+                              class="form-control"
+                              rows="3"
+                              placeholder="Tell us anything else we should know..."></textarea>
+
+                    <span asp-validation-for="Description"
+                          class="text-danger small"></span>
+
+                </div>
+
+                <!-- Buttons -->
+                <div class="coach-form-actions">
+
+                    <button type="submit" class="coach-submit-btn">
+                        Submit Application
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+
+                    
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

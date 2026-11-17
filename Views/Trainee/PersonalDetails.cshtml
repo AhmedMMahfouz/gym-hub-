@@ -1,0 +1,137 @@
+﻿@using Gym_Hub.Setting
+@model Gym_Hub.ViewModels.Trainee.TraineeProfileViewModel
+
+@{
+    ViewData["Title"] = "Personal Details";
+    Layout = "~/Views/Shared/_TraineeLayout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/Trainee/PersonalDetails.css" asp-append-version="true" />
+}
+
+<div class="profile-page">
+
+    <!-- Page Header -->
+    <div class="profile-header">
+        <div>
+            <span class="profile-eyebrow">MY ACCOUNT</span>
+            <h1>Personal Details</h1>
+            <p>Manage your personal information and keep your profile up to date.</p>
+        </div>
+
+        <div class="header-icon">
+            <i class="bi bi-person-vcard"></i>
+        </div>
+    </div>
+
+    <!-- Profile Card -->
+    <div class="profile-card">
+
+        <!-- Profile Image -->
+        <div class="profile-image-section">
+            <div class="profile-image-wrapper">
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <img src="@ConstantClass.ProfileImagePath/@Model.ImageUrl"
+                         alt="Profile Picture"
+                         class="profile-image" />
+                }
+                else
+                {
+                    <div class="profile-image-placeholder">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+                }
+            </div>
+
+            <h2>@Model.Name</h2>
+            <span class="profile-role">
+                <i class="bi bi-patch-check-fill"></i>
+                Trainee
+            </span>
+        </div>
+
+        <div class="profile-divider"></div>
+
+        <!-- Personal Information -->
+        <div class="details-section">
+
+            <div class="section-heading">
+                <div class="section-icon">
+                    <i class="bi bi-person-lines-fill"></i>
+                </div>
+
+                <div>
+                    <h3>Personal Information</h3>
+                    <p>Your personal account information</p>
+                </div>
+            </div>
+
+            <div class="details-grid">
+
+                <!-- Full Name -->
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="bi bi-person"></i>
+                    </div>
+
+                    <div class="detail-content">
+                        <span>Full Name</span>
+                        <strong>@Model.Name</strong>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="bi bi-envelope"></i>
+                    </div>
+
+                    <div class="detail-content">
+                        <span>Email Address</span>
+                        <strong>@Model.Email</strong>
+                    </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="bi bi-telephone"></i>
+                    </div>
+
+                    <div class="detail-content">
+                        <span>Phone Number</span>
+                        <strong>@Model.Phone</strong>
+                    </div>
+                </div>
+
+                <!-- Date of Birth -->
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="bi bi-calendar3"></i>
+                    </div>
+
+                    <div class="detail-content">
+                        <span>Date of Birth</span>
+                        <strong>@Model.DateofBirth.ToString("dd MMMM yyyy")</strong>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Update Button -->
+        <div class="profile-actions">
+            <a asp-controller="Account"
+               asp-action="UpdateTraineePersonalInfo"
+               class="update-profile-btn">
+
+                <i class="bi bi-pencil-square"></i>
+                Update Personal Details
+            </a>
+        </div>
+
+    </div>
+
+</div>

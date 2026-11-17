@@ -1,0 +1,151 @@
+﻿@using Gym_Hub.ViewModels.Coach
+@model IEnumerable<CoachActiveTrainee>
+
+@{
+    ViewData["Title"] = "Active Trainees";
+    Layout = "_CoachLayout";
+
+    var trainees = Model?.ToList() ?? new List<CoachActiveTrainee>();
+}
+
+<link rel="stylesheet"
+      href="~/css/Coach/ActiveTrainees.css"
+      asp-append-version="true" />
+
+<div class="active-trainees-page">
+
+    <!-- Header -->
+    <div class="active-header">
+        <div>
+            <span class="active-subtitle">COACH DASHBOARD</span>
+            <h2>Active Trainees</h2>
+        </div>
+
+        <div class="active-count">
+            <i class="bi bi-people"></i>
+            @trainees.Count Active Trainees
+        </div>
+    </div>
+
+    <!-- Notifications -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            <i class="bi bi-check-circle me-2"></i>
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            <i class="bi bi-exclamation-circle me-2"></i>
+            @TempData["Error"]
+        </div>
+    }
+
+    @if (!trainees.Any())
+    {
+        <div class="active-empty">
+            <i class="bi bi-people"></i>
+            <h5>No Active Trainees</h5>
+            <p>You currently don't have any active trainees.</p>
+        </div>
+    }
+    else
+    {
+        <div class="active-list">
+
+            @foreach (var trainee in trainees)
+            {
+                var remainingDays =
+                    (trainee.EndSubscription.Date - DateTime.Today).Days;
+
+                <div class="active-card">
+
+                    <!-- Trainee Info -->
+                    <div class="trainee-info">
+
+                        <img src="@(string.IsNullOrEmpty(trainee.ImageUrl)
+                             ? Url.Content("~/Assets/Image/default-profile.png")
+                             : trainee.ImageUrl)"
+                             alt="Trainee"
+                             class="trainee-image" />
+
+                        <div>
+                            <h6>@trainee.Name</h6>
+
+                            <span class="trainee-phone">
+                                <i class="bi bi-telephone"></i>
+                                @trainee.PhoneNumber
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <!-- Start Date -->
+                    <div class="active-detail">
+                        <span class="detail-label">
+                            Start Date
+                        </span>
+
+                        <span class="detail-value">
+                            @trainee.StartSubscription.ToString("dd MMM yyyy")
+                        </span>
+                    </div>
+
+                    <!-- End Date -->
+                    <div class="active-detail">
+                        <span class="detail-label">
+                            End Date
+                        </span>
+
+                        <span class="detail-value">
+                            @trainee.EndSubscription.ToString("dd MMM yyyy")
+                        </span>
+
+                        @if (remainingDays < 0)
+                        {
+                            <span class="expiry-warning">
+                                <i class="bi bi-exclamation-circle"></i>
+                                Expired
+                            </span>
+                        }
+                        else if (remainingDays <= 5)
+                        {
+                            <span class="expiry-warning">
+                                <i class="bi bi-exclamation-triangle"></i>
+
+                                @(remainingDays == 0
+                                    ? "Expires Today"
+                                    : $"Only {remainingDays} Days Left")
+                            </span>
+                        }
+                    </div>
+
+                    <!-- Finish Subscription -->
+                    <form asp-controller="Coach"
+                          asp-action="FinishSubscription"
+                          method="post"
+                          onsubmit="return confirm('⚠️ Warning! Are you sure you want to finish this trainee subscription? This action cannot be undone.');">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="subscriptionId"
+                               value="@trainee.SubscriptionId" />
+
+                        <button type="submit" class="finish-btn">
+                            <i class="bi bi-x-circle"></i>
+                            Finish Subscription
+                        </button>
+
+                    </form>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>

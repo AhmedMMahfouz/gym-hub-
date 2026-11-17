@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Gym Hub</title>
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/Admin/Layout.css" asp-append-version="true" />
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <aside class="admin-sidebar">
+
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <i class="bi bi-activity"></i>
+                </div>
+                <span>Gym <strong>Hub</strong></span>
+            </div>
+
+            <div class="sidebar-content">
+
+                <div class="sidebar-section-title">MAIN MENU</div>
+
+                <nav class="sidebar-nav">
+
+                    
+                    <a asp-controller="Admin"
+                       asp-action="Index"
+                       class="sidebar-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")">
+                        <i class="bi bi-grid-1x2"></i>
+                        <span>Dashboard</span>
+                    </a>
+
+                    <a asp-controller="Admin"
+                       asp-action="CheckApplications"
+                       class="sidebar-link @(ViewContext.RouteData.Values["action"]?.ToString() == "CheckApplications" ? "active" : "")">
+                        <i class="bi bi-clipboard-check"></i>
+                        <span>Coach Applications</span>
+                    </a>
+                    <a asp-controller="Admin"
+                       asp-action="GetAllCoaches"
+                       class="sidebar-link @(ViewContext.RouteData.Values["action"]?.ToString() == "GetAllCoaches" ? "active" : "")">
+                        <i class="bi bi-clipboard-check"></i>
+                        <span>Explore Coaches</span>
+                    </a>
+                    
+
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+
+                <div class="sidebar-divider"></div>
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="sidebar-link">
+                    <i class="bi bi-house-door"></i>
+                    <span>Home</span>
+                </a>
+
+                <form asp-controller="Account"
+                      asp-action="Logout"
+                      method="post">
+
+                    <button type="submit" class="sidebar-logout">
+                        <i class="bi bi-box-arrow-right"></i>
+                        <span>Sign Out</span>
+                    </button>
+
+                </form>
+
+            </div>
+
+        </aside>
+
+        <main class="admin-main">
+            @RenderBody()
+        </main>
+
+    </div>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

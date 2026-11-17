@@ -1,0 +1,237 @@
+﻿@model Gym_Hub.ViewModels.Coach.CachDetailsVM
+
+@{
+    ViewData["Title"] = "Personal Details";
+    Layout = "~/Views/Shared/_CoachLayout.cshtml";
+
+    var profileImage = string.IsNullOrWhiteSpace(Model.ProfileImageUrl)
+        ? Url.Content("~/Assets/Image/Users/default-profile.png")
+        : Url.Content("~/Assets/Image/Users/" + Model.ProfileImageUrl);
+
+    var certificateUrl = string.IsNullOrWhiteSpace(Model.CertificationUrl)
+         ? null
+         : Url.Content("~/assets/images/certification/" + Model.CertificationUrl);
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/Coach/PersonalDetails.css"
+          asp-append-version="true" />
+}
+
+<div class="profile-page">
+
+    <!-- Page Header -->
+    <div class="page-heading">
+        <div>
+            <span class="eyebrow">MY ACCOUNT</span>
+            <h2>Personal Details</h2>
+            <p>Manage and review your professional profile.</p>
+        </div>
+
+        <a asp-controller="Coach"
+           asp-action="UpdatePersonalDetails"
+           class="edit-profile-btn">
+            <i class="bi bi-pencil-square"></i>
+            Edit Profile
+        </a>
+    </div>
+
+    <!-- Profile Header Card -->
+    <div class="profile-card">
+
+        <div class="profile-main">
+
+            <div class="profile-image-wrapper">
+                <img src="@profileImage"
+                     alt="Coach Profile Image"
+                     class="profile-image"
+                     onerror="this.onerror=null; this.src='@Url.Content("~/Assets/Image/Users/default-profile.png")';" />
+            </div>
+
+            <div class="profile-main-info">
+                <span class="role-badge">
+                    <i class="bi bi-patch-check-fill"></i>
+                    Coach
+                </span>
+
+                <h3>@Model.Fullname</h3>
+
+                <p>
+                    <i class="bi bi-envelope"></i>
+                    @Model.Email
+                </p>
+
+                <p>
+                    <i class="bi bi-telephone"></i>
+                    @Model.phone
+                </p>
+            </div>
+
+        </div>
+
+        <div class="profile-id">
+            <span>Coach ID</span>
+            <strong>#@Model.id</strong>
+        </div>
+
+    </div>
+
+    <!-- Personal Information -->
+    <div class="details-section">
+
+        <div class="section-heading">
+            <div class="section-icon">
+                <i class="bi bi-person-lines-fill"></i>
+            </div>
+
+            <div>
+                <h4>Personal Information</h4>
+                <p>Your basic personal information</p>
+            </div>
+        </div>
+
+        <div class="details-grid">
+
+            <div class="detail-item">
+                <div class="detail-icon">
+                    <i class="bi bi-person"></i>
+                </div>
+
+                <div>
+                    <span>Full Name</span>
+                    <strong>@Model.Fullname</strong>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="detail-icon">
+                    <i class="bi bi-telephone"></i>
+                </div>
+
+                <div>
+                    <span>Phone Number</span>
+                    <strong>@Model.phone</strong>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="detail-icon">
+                    <i class="bi bi-envelope"></i>
+                </div>
+
+                <div>
+                    <span>Email Address</span>
+                    <strong>@Model.Email</strong>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="detail-icon">
+                    <i class="bi bi-calendar-event"></i>
+                </div>
+
+                <div>
+                    <span>Date Of Birth</span>
+                    <strong>@Model.DateofBirth.ToString("dd MMMM yyyy")</strong>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Professional Information -->
+    <div class="details-section">
+
+        <div class="section-heading">
+            <div class="section-icon">
+                <i class="bi bi-briefcase"></i>
+            </div>
+
+            <div>
+                <h4>Professional Information</h4>
+                <p>Your coaching experience and background</p>
+            </div>
+        </div>
+
+        <div class="professional-content">
+
+            <div class="experience-card">
+                <div class="experience-icon">
+                    <i class="bi bi-award"></i>
+                </div>
+
+                <div>
+                    <span>Experience</span>
+                    <strong>@Model.Experiance</strong>
+                </div>
+            </div>
+
+            <div class="bio-container">
+                <span class="bio-label">
+                    <i class="bi bi-card-text"></i>
+                    About Me
+                </span>
+
+                <p class="bio-text">
+                    @(string.IsNullOrWhiteSpace(Model.Bio)
+                        ? "No bio has been added yet."
+                        : Model.Bio)
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Certification -->
+    <div class="details-section">
+
+        <div class="section-heading">
+            <div class="section-icon">
+                <i class="bi bi-patch-check"></i>
+            </div>
+
+            <div>
+                <h4>Certification</h4>
+                <p>Your professional qualification certificate</p>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(certificateUrl))
+        {
+            <div class="certificate-card">
+
+                <div class="certificate-info">
+                    <div class="certificate-icon">
+                        <i class="bi bi-file-earmark-check"></i>
+                    </div>
+
+                    <div>
+                        <strong>Professional Certificate</strong>
+                        <span>Your uploaded coaching certificate</span>
+                    </div>
+                </div>
+
+                <a href="@certificateUrl"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="certificate-btn">
+                    <i class="bi bi-eye"></i>
+                    View Certificate
+                </a>
+
+            </div>
+        }
+        else
+        {
+            <div class="empty-certificate">
+                <i class="bi bi-file-earmark-x"></i>
+                <span>No certificate uploaded.</span>
+            </div>
+        }
+
+    </div>
+
+</div>

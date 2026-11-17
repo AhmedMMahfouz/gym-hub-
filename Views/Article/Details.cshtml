@@ -1,0 +1,204 @@
+﻿@using Gym_Hub.Serviceses.ArticleServices
+@using Gym_Hub.Setting
+@model ArticleDetailVM
+@{
+    Layout = "_HomeLayout";
+    ViewData["Title"] = Model.Title;
+}
+
+<link rel="stylesheet" href="~/css/Article/Details.css"
+      asp-append-version="true" />
+
+<div class="article-details-page">
+
+    <div class="article-container">
+
+        <!-- Breadcrumb -->
+        <div class="article-breadcrumb">
+            <a asp-controller="Home" asp-action="Index">
+                <i class="bi bi-house-door"></i> Home
+            </a>
+            <i class="bi bi-chevron-right"></i>
+            <span>Article Details</span>
+        </div>
+
+        <!-- Article Header -->
+        <header class="article-header">
+
+            <div class="article-category">
+                <i class="bi bi-journal-richtext"></i>
+                Gym Hub Article
+            </div>
+
+            <h1>@Model.Title</h1>
+
+            <div class="article-meta">
+                <div class="meta-item">
+                    <div class="meta-icon">
+                        <i class="bi bi-person-circle"></i>
+                    </div>
+                    <div>
+                        <span>Written by</span>
+                        <strong>@Model.CoachNamne</strong>
+                    </div>
+                </div>
+
+                <div class="meta-divider"></div>
+
+                <div class="meta-item">
+                    <div class="meta-icon">
+                        <i class="bi bi-calendar3"></i>
+                    </div>
+                    <div>
+                        <span>Published on</span>
+                        <strong>@Model.CreatedDate.ToString("MMM dd, yyyy")</strong>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- Article Image -->
+        @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+        {
+            <div class="article-cover">
+                <img src="@ConstantClass.ArticleImagePath/@Model.ImageUrl"
+                     alt="@Model.Title" />
+            </div>
+        }
+
+        <!-- Article Content -->
+        <section class="article-content-section">
+
+            <div class="section-heading">
+                <span class="heading-icon">
+                    <i class="bi bi-book-half"></i>
+                </span>
+                <h2>About This Article</h2>
+            </div>
+
+            <div class="article-content">
+                @Model.Content
+            </div>
+
+        </section>
+
+        <!-- Feedback Section -->
+        <section class="feedback-section" id="feedbacks">
+
+            <div class="feedback-header">
+
+                <div>
+                    <span class="section-label">COMMUNITY VOICES</span>
+                    <h2>What People Say</h2>
+
+                    <p>
+                        Discover what other members think about this article.
+                    </p>
+                </div>
+
+                <a asp-controller="Feedback"
+                   asp-action="AddFeedback"
+                   asp-route-articleId="@Model.Articleid"
+                   class="add-feedback-btn">
+
+                    <i class="bi bi-plus-lg"></i>
+                    Add Feedback
+                </a>
+
+            </div>
+
+            <div class="feedback-count">
+                <i class="bi bi-chat-square-text"></i>
+                @Model.Feedbacks.Count
+                @(Model.Feedbacks.Count == 1 ? "Feedback" : "Feedbacks")
+            </div>
+
+            @if (Model.Feedbacks.Any())
+            {
+                <div class="feedback-list">
+
+                    @foreach (var feedback in Model.Feedbacks)
+                    {
+                        <article class="feedback-card">
+
+                            <div class="feedback-top">
+
+                                <div class="feedback-user">
+
+                                    <div class="feedback-avatar">
+                                        @feedback.Name.Substring(0, 1).ToUpper()
+                                    </div>
+
+                                    <div>
+                                        <h3>@feedback.Name</h3>
+                                        <span>
+                                            @feedback.CreatedAt.ToString("MMM dd, yyyy")
+                                        </span>
+                                    </div>
+
+                                </div>
+
+                                <div class="feedback-rating"
+                                     aria-label="@feedback.Stars out of 5 stars">
+
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        <i class="bi @(i <= feedback.Stars
+                                            ? "bi-star-fill"
+                                            : "bi-star")"></i>
+                                }
+
+                            </div>
+
+                        </div>
+
+                        <p class="feedback-comment">
+                            @feedback.Comment
+                        </p>
+
+                    </article>
+                }
+
+            </div>
+        }
+            else
+        {
+            <div class="empty-feedback">
+
+                <div class="empty-icon">
+                    <i class="bi bi-chat-square-heart"></i>
+                </div>
+
+                <h3>No feedback yet</h3>
+
+                <p>
+                    Be the first to share your thoughts about this article!
+                </p>
+
+                <a asp-controller="Feedback"
+                   asp-action="AddFeedback"
+                   asp-route-articleId="@ViewContext.RouteData.Values["articleid"]">
+                    Share Your Feedback
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+        }
+
+    </section>
+
+    <!-- Back Button -->
+    <div class="article-footer">
+        <a asp-controller="Home" asp-action="Index"
+           class="back-to-home">
+
+            <i class="bi bi-arrow-left"></i>
+            Back to Articles
+
+        </a>
+    </div>
+
+</div>
+
+</div>

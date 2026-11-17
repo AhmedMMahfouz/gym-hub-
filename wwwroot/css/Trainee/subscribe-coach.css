@@ -1,0 +1,464 @@
+﻿
+/* =========================================
+   GYM HUB - SUBSCRIBE TO COACH
+   Main Theme:
+   Primary: #2457e6
+   Navy:    #111a35
+========================================= */
+
+.coach-subscribe-page {
+    min-height: 85vh;
+    background: #f8faff;
+    padding: 55px 20px 65px;
+    font-family: 'Inter', sans-serif;
+}
+
+.subscribe-container {
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.subscribe-page-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.heading-label {
+    display: inline-block;
+    color: #2457e6;
+    background: #eef3ff;
+    padding: 7px 16px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+}
+
+.subscribe-page-heading h2 {
+    color: #111a35;
+    font-size: 29px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.subscribe-page-heading p {
+    color: #667085;
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.7;
+}
+
+/* =========================================
+   MAIN CARD
+========================================= */
+
+.subscribe-card {
+    background: #ffffff;
+    border: 1px solid #e8ecf3;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px rgba(17, 26, 53, 0.07);
+}
+
+/* =========================================
+   CARD HEADER
+========================================= */
+
+.subscribe-card-header {
+    background: #111a35;
+    padding: 30px 35px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.header-icon {
+    width: 55px;
+    height: 55px;
+    min-width: 55px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 24px;
+}
+
+.subscribe-card-header h3 {
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: 750;
+    margin-bottom: 7px;
+}
+
+.subscribe-card-header p {
+    color: #b9c5df;
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* =========================================
+   CARD BODY
+========================================= */
+
+.subscribe-card-body {
+    padding: 38px 40px;
+}
+
+/* =========================================
+   COACH PROFILE
+========================================= */
+
+.coach-profile-section {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 5px 10px;
+}
+
+.coach-profile-image-wrapper {
+    width: 145px;
+    height: 145px;
+    min-width: 145px;
+    border-radius: 50%;
+    padding: 6px;
+    background: #eef3ff;
+    border: 1px solid #dce6ff;
+}
+
+.coach-profile-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.coach-profile-details {
+    flex: 1;
+}
+
+.coach-role {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #2457e6;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.coach-profile-name {
+    color: #111a35;
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.coach-profile-bio {
+    color: #667085;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   SEPARATOR
+========================================= */
+
+.subscribe-separator {
+    height: 1px;
+    background: #e8ecf3;
+    margin: 32px 0;
+}
+
+/* =========================================
+   SUBSCRIPTION SECTION
+========================================= */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 25px;
+}
+
+.section-heading-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 11px;
+    background: #eef3ff;
+    color: #2457e6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+.section-heading h5 {
+    color: #111a35;
+    font-size: 17px;
+    font-weight: 750;
+    margin-bottom: 5px;
+}
+
+.section-heading p {
+    color: #98a2b3;
+    font-size: 12px;
+    margin: 0;
+}
+
+.subscription-field {
+    margin-bottom: 25px;
+}
+
+.subscription-label {
+    display: block;
+    color: #344054;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 11px;
+}
+
+.subscription-select-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+    .subscription-select-wrapper > i:first-child {
+        position: absolute;
+        left: 16px;
+        color: #2457e6;
+        font-size: 17px;
+        pointer-events: none;
+    }
+
+.subscription-select {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 54px;
+    padding: 0 45px;
+    border: 1px solid #e0e5ee;
+    border-radius: 11px;
+    background: #ffffff;
+    color: #344054;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    .subscription-select:hover {
+        border-color: #b6c8ff;
+    }
+
+    .subscription-select:focus {
+        outline: none;
+        border-color: #2457e6;
+        box-shadow: 0 0 0 4px rgba(36, 87, 230, 0.10);
+    }
+
+    .subscription-select option {
+        padding: 12px;
+    }
+
+.select-arrow {
+    position: absolute;
+    right: 17px;
+    color: #667085;
+    font-size: 13px;
+    pointer-events: none;
+}
+
+/* =========================================
+   VALIDATION
+========================================= */
+
+.validation-message {
+    display: block;
+    color: #dc3545;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* =========================================
+   INFORMATION NOTE
+========================================= */
+
+.subscription-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #f0f5ff;
+    border: 1px solid #e0eaff;
+    border-radius: 11px;
+    padding: 15px 17px;
+    margin-bottom: 28px;
+}
+
+    .subscription-note i {
+        color: #2457e6;
+        font-size: 17px;
+        margin-top: 2px;
+    }
+
+    .subscription-note p {
+        color: #475467;
+        font-size: 12px;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+/* =========================================
+   ACTIONS
+========================================= */
+
+.subscribe-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.subscribe-confirm-btn {
+    width: 100%;
+    min-height: 54px;
+    border: none;
+    border-radius: 11px;
+    background: #2457e6;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+    .subscribe-confirm-btn:hover {
+        background: #1946c5;
+        box-shadow: 0 7px 20px rgba(36, 87, 230, 0.2);
+        transform: translateY(-2px);
+    }
+
+    .subscribe-confirm-btn i {
+        font-size: 17px;
+        transition: transform 0.2s ease;
+    }
+
+    .subscribe-confirm-btn:hover i {
+        transform: translateX(4px);
+    }
+
+.subscribe-cancel-btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: #667085;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px;
+    transition: color 0.2s ease;
+}
+
+    .subscribe-cancel-btn:hover {
+        color: #2457e6;
+    }
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.subscribe-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 23px;
+    color: #98a2b3;
+    font-size: 12px;
+}
+
+    .subscribe-footer i {
+        color: #2457e6;
+        font-size: 16px;
+    }
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 650px) {
+
+    .coach-subscribe-page {
+        padding: 35px 14px 45px;
+    }
+
+    .subscribe-page-heading h2 {
+        font-size: 23px;
+    }
+
+    .subscribe-card-header {
+        padding: 24px 20px;
+        gap: 13px;
+    }
+
+    .header-icon {
+        width: 45px;
+        height: 45px;
+        min-width: 45px;
+        font-size: 20px;
+    }
+
+    .subscribe-card-header h3 {
+        font-size: 17px;
+    }
+
+    .subscribe-card-header p {
+        font-size: 11px;
+    }
+
+    .subscribe-card-body {
+        padding: 27px 20px;
+    }
+
+    .coach-profile-section {
+        flex-direction: column;
+        text-align: center;
+        gap: 17px;
+    }
+
+    .coach-profile-image-wrapper {
+        width: 125px;
+        height: 125px;
+        min-width: 125px;
+    }
+
+    .coach-profile-name {
+        font-size: 20px;
+    }
+
+    .subscribe-separator {
+        margin: 25px 0;
+    }
+
+    .section-heading h5 {
+        font-size: 15px;
+    }
+
+    .subscribe-footer {
+        text-align: center;
+        line-height: 1.7;
+    }
+}

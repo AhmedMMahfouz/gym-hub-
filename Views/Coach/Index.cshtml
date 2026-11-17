@@ -1,0 +1,126 @@
+﻿@model Gym_Hub.ViewModels.Coach.CoachDashboardVM
+
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "_CoachLayout";
+}
+
+<link rel="stylesheet"
+      href="~/css/Coach/Index.css"
+      asp-append-version="true" />
+
+<div class="coach-dashboard">
+
+    <!-- Welcome Header -->
+    <section class="dashboard-header">
+        <div class="dashboard-welcome">
+            <span class="welcome-label">
+                <i class="bi bi-grid-1x2-fill"></i>
+                COACH OVERVIEW
+            </span>
+
+            <h1>Welcome to your Dashboard</h1>
+
+            <p>
+                Manage your coaching activities, follow your trainees
+                and keep your content organized.
+            </p>
+        </div>
+
+        <div class="dashboard-header-icon">
+            <i class="bi bi-person-workspace"></i>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="dashboard-stats">
+
+        <div class="stat-card">
+            <div class="stat-card-top">
+                <div class="stat-icon articles-icon">
+                    <i class="bi bi-file-earmark-text"></i>
+                </div>
+
+                <span class="stat-label">CONTENT</span>
+            </div>
+
+            <h2>@Model.TotalArticles</h2>
+
+            <h3>Total Articles</h3>
+
+            <p>Your published articles</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-card-top">
+                <div class="stat-icon trainees-icon">
+                    <i class="bi bi-people"></i>
+                </div>
+
+                <span class="stat-label">COMMUNITY</span>
+            </div>
+
+            <h2>@Model.TotalTrainee</h2>
+
+            <h3>Total Trainees</h3>
+
+            <p>People training with you</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-card-top">
+                <div class="stat-icon requests-icon">
+                    <i class="bi bi-person-plus"></i>
+                </div>
+
+                <span class="stat-label">PENDING</span>
+            </div>
+
+            <h2>@Model.SubscriptionRequests</h2>
+
+            <h3>Subscription Requests</h3>
+
+            <p>Requests waiting for your review</p>
+        </div>
+
+    </section>
+
+    <!-- Dashboard Information -->
+    <section class="dashboard-bottom">
+
+        <div class="dashboard-info-card">
+            <div class="info-icon">
+                <i class="bi bi-lightbulb"></i>
+            </div>
+
+            <div class="info-content">
+                <h3>Keep Growing Your Community</h3>
+
+                <p>
+                    Share useful fitness articles, support your trainees
+                    and keep your coaching community active.
+                </p>
+            </div>
+        </div>
+
+        <div class="dashboard-shortcut">
+            <div class="shortcut-icon">
+                <i class="bi bi-journal-richtext"></i>
+            </div>
+
+            <div>
+                <h3>Manage Your Articles</h3>
+                <p>View and manage your published content.</p>
+            </div>
+
+            <a asp-controller="Article"
+               asp-action="GetMyArticles"
+               class="shortcut-link"
+               aria-label="Manage your articles">
+                <i class="bi bi-arrow-up-right"></i>
+            </a>
+        </div>
+
+    </section>
+
+</div>

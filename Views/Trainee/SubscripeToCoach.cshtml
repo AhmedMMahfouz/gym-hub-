@@ -1,0 +1,133 @@
+﻿@using Gym_Hub.ViewModels.Trainee
+@model SubscripeToCoach
+
+@{
+    ViewData["Title"] = "Subscribe To Coach";
+    Layout = "_TraineeLayout";
+}
+<link rel="stylesheet"
+      href="~/css/Trainee/subscribe-coach.css"
+      asp-append-version="true" />
+<div class="coach-subscribe-page">
+
+    <div class="subscribe-container">
+
+        <!-- Page Header -->
+        <div class="subscribe-page-heading">
+            <span class="heading-label">GYM HUB</span>
+            <h2>Start Your Fitness Journey</h2>
+            <p>Choose your coach and take the next step towards your goals.</p>
+        </div>
+
+        <!-- Main Card -->
+        <div class="subscribe-card">
+
+            <!-- Card Header -->
+            <div class="subscribe-card-header">
+                <div class="header-icon">
+                    <i class="bi bi-person-check-fill"></i>
+                </div>
+
+                <div>
+                    <h3>Subscribe To Your Coach</h3>
+                    <p>You're one step closer to achieving your fitness goals.</p>
+                </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="subscribe-card-body">
+
+                <form asp-controller="Trainee"
+                      asp-action="SubscripeToCoach"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" asp-for="CoachId" />
+
+                    <!-- Coach Information -->
+                    <div class="coach-profile-section">
+
+                        <div class="coach-profile-image-wrapper">
+                            <img src="@Model.CoachImageUrl"
+                                 alt="Coach Image"
+                                 class="coach-profile-image" />
+                        </div>
+
+                        <div class="coach-profile-details">
+
+                            <span class="coach-role">
+                                <i class="bi bi-patch-check-fill"></i>
+                                PROFESSIONAL COACH
+                            </span>
+
+                            <h4 class="coach-profile-name">
+                                @Model.CoachName
+                            </h4>
+
+                            <p class="coach-profile-bio">
+                                @(string.IsNullOrWhiteSpace(Model.Bio)
+                                    ? "No biography available."
+                                    : Model.Bio)
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="subscribe-separator"></div>
+
+                    <!-- Subscription Selection -->
+                    <select asp-for="SubscriptionType"
+                            asp-items="Html.GetEnumSelectList<SubscriptionType>()"
+                            class="subscription-select">
+
+                        <option value="">Choose your plan</option>
+
+                    </select>
+
+                    <span asp-validation-for="SubscriptionType"
+                          class="validation-message">
+                    </span>
+
+                    
+
+                    <!-- Submit Button -->
+                    <div class="subscribe-actions">
+
+                        <button type="submit" class="subscribe-confirm-btn">
+                            <span>Confirm Subscription</span>
+                            <i class="bi bi-arrow-right"></i>
+                        </button>
+
+                        <a asp-action="ExploreAllCoaches"
+                           asp-controller="Trainee"
+                           class="subscribe-cancel-btn">
+                            Go Back
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- Footer Note -->
+        <div class="subscribe-footer">
+            <i class="bi bi-shield-check"></i>
+            <span>Your fitness journey starts with the right coach.</span>
+        </div>
+
+    </div>
+
+</div>
+
+@section Styles {
+    
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

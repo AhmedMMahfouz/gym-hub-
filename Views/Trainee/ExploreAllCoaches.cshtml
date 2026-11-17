@@ -1,0 +1,151 @@
+﻿@model IEnumerable<Gym_Hub.ViewModels.Trainee.ExploreCoachesViewModel>
+
+@{
+    ViewData["Title"] = "Explore Coaches";
+    Layout = "~/Views/Shared/_TraineeLayout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/Trainee/ExploreCoaches.css"
+          asp-append-version="true" />
+}
+
+<div class="explore-page">
+
+    <!-- Page Header -->
+    <div class="explore-header">
+        <div>
+            <span class="explore-eyebrow">FIND YOUR COACH</span>
+            <h2>Explore Coaches</h2>
+            <p>Find the right coach to help you achieve your fitness goals.</p>
+        </div>
+
+        <div class="coaches-count">
+            <i class="bi bi-people-fill"></i>
+            <span>@(Model?.Count() ?? 0) Coaches</span>
+        </div>
+    </div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="empty-state">
+            <div class="empty-icon">
+                <i class="bi bi-person-x"></i>
+            </div>
+
+            <h4>No Coaches Available</h4>
+            <p>There are no coaches available at the moment. Please check again later.</p>
+        </div>
+    }
+    else
+    {
+        <div class="coaches-grid">
+
+            @foreach (var coach in Model)
+            {
+                var imageUrl = string.IsNullOrWhiteSpace(coach.ImageUrl)
+                    ? Url.Content("~/Assets/Image/Users/default-profile.png")
+                    : Url.Content("~/Assets/Image/Users/" + coach.ImageUrl);
+
+                var certificationUrl = string.IsNullOrWhiteSpace(coach.CertificationUrl)
+                    ? null
+                    : Url.Content("~/Assets/Image/Certificates/" + coach.CertificationUrl);
+
+                <article class="coach-card">
+
+                    <!-- Coach Image -->
+                    <div class="coach-card-header">
+
+                        <div class="coach-image-wrapper">
+                            <img src="@imageUrl"
+                                 alt="@coach.Name"
+                                 class="coach-image"
+                                 loading="lazy"
+                                 onerror="this.onerror=null; this.src='@Url.Content("~/Assets/Image/Users/default-profile.png")';" />
+                        </div>
+
+                        <span class="coach-badge">
+                            <i class="bi bi-patch-check-fill"></i>
+                            Verified Coach
+                        </span>
+
+                    </div>
+
+                    <!-- Coach Information -->
+                    <div class="coach-card-body">
+
+                        <h3 class="coach-name">@coach.Name</h3>
+
+                        <div class="coach-experience">
+                            <i class="bi bi-award-fill"></i>
+                            <span>Experience:</span>
+                            <strong>@coach.Experance</strong>
+                        </div>
+
+                        <div class="coach-bio">
+                            <h5>
+                                <i class="bi bi-card-text"></i>
+                                About Coach
+                            </h5>
+
+                            <p>
+                                @(string.IsNullOrWhiteSpace(coach.Bio)
+                                    ? "No bio available."
+                                    : coach.Bio)
+                            </p>
+                        </div>
+
+                        <!-- Certification -->
+                        <div class="coach-certification">
+
+                            <div class="certification-label">
+                                <i class="bi bi-patch-check"></i>
+                                <span>Certification</span>
+                            </div>
+
+                            @if (!string.IsNullOrWhiteSpace(certificationUrl))
+                            {
+                                <a href="@certificationUrl"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    View Certificate
+                                    <i class="bi bi-box-arrow-up-right"></i>
+                                </a>
+                            }
+                            else
+                            {
+                                <span class="no-certificate">
+                                    Not available
+                                </span>
+                            }
+
+                        </div>
+
+                    </div>
+
+                    <!-- Subscribe Button -->
+                    <div class="coach-card-footer">
+                        <form asp-controller="Trainee"
+                              asp-action="SubscripeToCoach"
+                              method="get">
+
+                            <input type="hidden"
+                                   name="CoachId"
+                                   value="@coach.id" />
+
+                            <button type="submit" class="subscribe-btn">
+                                <i class="bi bi-person-plus-fill"></i>
+                                Subscribe
+                            </button>
+
+                        </form>
+                    </div>
+
+                </article>
+            }
+
+        </div>
+    }
+
+</div>

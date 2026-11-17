@@ -1,0 +1,362 @@
+﻿
+/* =========================================
+   Personal Details - Gym Hub
+========================================= */
+
+.profile-page {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 35px 30px;
+}
+
+/* =========================================
+   Page Header
+========================================= */
+
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.profile-eyebrow {
+    display: inline-block;
+    color: #2457e6;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.profile-header h1 {
+    color: #111a35;
+    font-size: 30px;
+    font-weight: 800;
+    margin: 0 0 8px;
+}
+
+.profile-header p {
+    color: #8792a5;
+    font-size: 14px;
+    margin: 0;
+}
+
+.header-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: #edf2ff;
+    color: #2457e6;
+    font-size: 27px;
+}
+
+/* =========================================
+   Profile Card
+========================================= */
+
+.profile-card {
+    background: #ffffff;
+    border: 1px solid #e8ecf3;
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 5px 25px rgba(17, 26, 53, 0.045);
+}
+
+/* =========================================
+   Profile Image
+========================================= */
+
+.profile-image-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 10px 0 25px;
+}
+
+.profile-image-wrapper {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    padding: 5px;
+    background: #edf2ff;
+    border: 2px solid #dce6ff;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.profile-image {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #edf2ff;
+    color: #2457e6;
+    border-radius: 50%;
+    font-size: 55px;
+}
+
+.profile-image-section h2 {
+    color: #111a35;
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0 0 9px;
+}
+
+.profile-role {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #2457e6;
+    background: #edf2ff;
+    padding: 6px 13px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* =========================================
+   Divider
+========================================= */
+
+.profile-divider {
+    width: 100%;
+    height: 1px;
+    background: #edf0f5;
+    margin: 10px 0 30px;
+}
+
+/* =========================================
+   Details Section
+========================================= */
+
+.details-section {
+    width: 100%;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 25px;
+}
+
+.section-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #edf2ff;
+    color: #2457e6;
+    border-radius: 12px;
+    font-size: 21px;
+}
+
+.section-heading h3 {
+    color: #111a35;
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 5px;
+}
+
+.section-heading p {
+    color: #98a2b3;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* =========================================
+   Details Grid
+========================================= */
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px;
+    background: #f8faff;
+    border: 1px solid #edf0f7;
+    border-radius: 13px;
+    transition: all 0.2s ease;
+    min-width: 0;
+}
+
+    .detail-item:hover {
+        border-color: #d5e0ff;
+        background: #f5f8ff;
+        transform: translateY(-2px);
+    }
+
+.detail-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2457e6;
+    background: #eaf0ff;
+    border-radius: 11px;
+    font-size: 19px;
+}
+
+.detail-content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+    .detail-content span {
+        color: #98a2b3;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .detail-content strong {
+        color: #111a35;
+        font-size: 14px;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+    }
+
+/* =========================================
+   Update Button
+========================================= */
+
+.profile-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid #edf0f5;
+}
+
+.update-profile-btn {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 22px;
+    border-radius: 11px;
+    background: #2457e6;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+    .update-profile-btn i {
+        font-size: 17px;
+    }
+
+    .update-profile-btn:hover {
+        background: #1945c2;
+        color: #ffffff;
+        box-shadow: 0 5px 15px rgba(36, 87, 230, 0.18);
+        transform: translateY(-2px);
+    }
+
+    .update-profile-btn:focus-visible {
+        outline: 3px solid rgba(36, 87, 230, 0.2);
+        outline-offset: 3px;
+    }
+
+/* =========================================
+   Responsive
+========================================= */
+
+@media (max-width: 768px) {
+
+    .profile-page {
+        padding: 25px 18px;
+    }
+
+    .profile-card {
+        padding: 25px 20px;
+    }
+
+    .profile-header h1 {
+        font-size: 25px;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .profile-actions {
+        justify-content: stretch;
+    }
+
+    .update-profile-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .profile-page {
+        padding: 20px 12px;
+    }
+
+    .profile-card {
+        padding: 20px 15px;
+        border-radius: 15px;
+    }
+
+    .profile-header {
+        gap: 10px;
+    }
+
+        .profile-header h1 {
+            font-size: 22px;
+        }
+
+        .profile-header p {
+            font-size: 12px;
+            max-width: 260px;
+        }
+
+    .header-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 21px;
+        flex-shrink: 0;
+    }
+
+    .profile-image-wrapper {
+        width: 110px;
+        height: 110px;
+    }
+
+    .detail-item {
+        padding: 15px;
+    }
+
+    .detail-content strong {
+        font-size: 13px;
+    }
+}

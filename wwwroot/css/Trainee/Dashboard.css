@@ -1,0 +1,309 @@
+﻿
+:root {
+    /* Gym Hub Home Theme */
+    --primary: #2457e6;
+    --primary-dark: #1946c4;
+    --primary-light: #edf2ff;
+    --navy: #111a35;
+    --navy-light: #1b2748;
+    --navy-hover: #253353;
+    --white: #ffffff;
+    --background: #f8faff;
+    --text: #344054;
+    --text-muted: #8490a5;
+    --border: #e8ecf3;
+    --sidebar-border: #293653;
+    --danger: #ff8585;
+    --sidebar-width: 285px;
+}
+
+/* General */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-size: 16px;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* Main Layout */
+
+.trainee-layout {
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.trainee-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: var(--navy);
+    border-right: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    padding: 0 20px;
+    z-index: 1000;
+}
+
+/* Brand */
+
+.sidebar-brand {
+    height: 90px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 8px;
+    border-bottom: 1px solid var(--sidebar-border);
+    flex-shrink: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: normal;
+}
+
+    .sidebar-brand strong {
+        color: #7fa2ff;
+    }
+
+.brand-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    background: var(--primary);
+    color: var(--white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    flex-shrink: 0;
+}
+
+/* Brand Info */
+
+.brand-info h4 {
+    margin: 0;
+    color: var(--white);
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.brand-info span {
+    display: block;
+    margin-top: 3px;
+    color: #aebbd5;
+    font-size: 14px;
+}
+
+/* Sidebar Content */
+
+.sidebar-content {
+    flex: 1;
+    padding: 35px 0;
+    overflow-y: auto;
+}
+
+/* Navigation Heading */
+
+.sidebar-section-title {
+    color: #9ba9c5;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 0 12px 16px;
+}
+
+/* Navigation */
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #c5d0e8;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    text-align: left;
+}
+
+    .sidebar-link i {
+        font-size: 21px;
+        min-width: 24px;
+    }
+
+    /* Hover */
+
+    .sidebar-link:hover {
+        background: var(--navy-hover);
+        color: var(--white);
+    }
+
+    /* Active */
+
+    .sidebar-link.active {
+        background: var(--primary);
+        color: var(--white);
+        box-shadow: 0 4px 14px rgba(36, 87, 230, 0.3);
+    }
+
+        .sidebar-link.active:hover {
+            background: var(--primary-dark);
+        }
+
+/* Sidebar Footer */
+
+.sidebar-footer {
+    padding: 18px 0;
+    border-top: 1px solid var(--sidebar-border);
+    flex-shrink: 0;
+}
+
+    .sidebar-footer form {
+        margin: 0;
+    }
+
+.sidebar-divider {
+    display: none;
+}
+
+/* Logout */
+
+.sidebar-logout {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--danger);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    text-align: left;
+}
+
+    .sidebar-logout i {
+        font-size: 21px;
+        min-width: 24px;
+    }
+
+    .sidebar-logout:hover {
+        background: rgba(255, 133, 133, 0.12);
+        color: #ffaaaa;
+    }
+
+/* Main Content */
+
+.trainee-main {
+    margin-left: var(--sidebar-width);
+    min-height: 100vh;
+    padding: 40px;
+    background: var(--background);
+}
+
+/* Content Container */
+
+.trainee-content {
+    width: 100%;
+    max-width: 1650px;
+    margin: 0 auto;
+}
+
+/* Scrollbar */
+
+.sidebar-content::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sidebar-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar-content::-webkit-scrollbar-thumb {
+    background: #3a4865;
+    border-radius: 10px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+
+    :root {
+        --sidebar-width: 85px;
+    }
+
+    .trainee-sidebar {
+        padding: 0 10px;
+    }
+
+    .sidebar-brand {
+        justify-content: center;
+        padding: 0;
+    }
+
+    .brand-info,
+    .sidebar-section-title,
+    .sidebar-link span,
+    .sidebar-logout span {
+        display: none;
+    }
+
+    .sidebar-content {
+        padding: 35px 0;
+    }
+
+    .sidebar-link {
+        justify-content: center;
+        padding: 15px 0;
+    }
+
+        .sidebar-link i {
+            font-size: 22px;
+        }
+
+    .sidebar-logout {
+        justify-content: center;
+        padding: 15px 0;
+    }
+
+    .trainee-main {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .trainee-main {
+        padding: 16px;
+    }
+}
