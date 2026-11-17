@@ -1,0 +1,142 @@
+﻿@model RegisterationViewModel
+
+@{
+    ViewData["Title"] = "Create Account";
+    Layout = "_AuthLayout";
+}
+
+<div class="auth-heading">
+    <h2 class="mt-3 mb-2">Create your account</h2>
+
+    <p class="mb-0">
+       let`s start our journey.
+    </p>
+</div>
+
+<form asp-controller="Account"
+      asp-action="Register"
+      method="post"
+      enctype="multipart/form-data"
+      class="auth-form">
+
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger small mb-3"></div>
+
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label">
+            Full Name
+        </label>
+
+        <input asp-for="Name"
+               class="form-control"
+               placeholder="Enter your full name"
+               autocomplete="name" />
+
+        <span asp-validation-for="Name"
+              class="text-danger small"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label">
+            Email Address
+        </label>
+
+        <input asp-for="Email"
+               type="email"
+               class="form-control"
+               placeholder="you@example.com"
+               autocomplete="email" />
+
+        <span asp-validation-for="Email"
+              class="text-danger small"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PhoneNumber" class="form-label">
+            Phone Number
+        </label>
+
+        <input asp-for="PhoneNumber"
+               type="tel"
+               class="form-control"
+               placeholder="Enter your phone number"
+               autocomplete="tel" />
+
+        <span asp-validation-for="PhoneNumber"
+              class="text-danger small"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ProfileImage" class="form-label">
+            Profile Photo
+        </label>
+
+        <input asp-for="ProfileImage"
+               type="file"
+               class="form-control"
+               placeholder="Select Your Profile Image"
+               />
+
+        <span asp-validation-for="ProfileImage"
+              class="text-danger small"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DateOfBirth" class="form-label">
+            Date of Birth
+        </label>
+
+        <input asp-for="DateOfBirth"
+               type="date"
+               class="form-control" />
+
+        <span asp-validation-for="DateOfBirth"
+              class="text-danger small"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Password" class="form-label">
+            Password
+        </label>
+
+        <input asp-for="Password"
+               type="password"
+               class="form-control"
+               placeholder="Create a strong password"
+               autocomplete="new-password" />
+
+        <span asp-validation-for="Password"
+              class="text-danger small"></span>
+    </div>
+
+    <div class="mb-4">
+        <label asp-for="ConfirmePassword" class="form-label">
+            Confirm Password
+        </label>
+
+        <input asp-for="ConfirmePassword"
+               type="password"
+               class="form-control"
+               placeholder="Enter your password again"
+               autocomplete="new-password" />
+
+        <span asp-validation-for="ConfirmePassword"
+              class="text-danger small"></span>
+    </div>
+
+    <button type="submit" class="btn auth-submit w-100">
+        Create Account
+    </button>
+
+    <p class="auth-switch">
+        Already have an account?
+        <a asp-controller="Account" asp-action="Login">
+            Login
+        </a>
+    </p>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

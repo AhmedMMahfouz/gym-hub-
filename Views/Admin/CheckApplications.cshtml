@@ -1,0 +1,377 @@
+﻿@using Gym_Hub.Setting
+@model ApplicationsAdminViewModel
+
+@{
+    ViewData["Title"] = "Coach Applications";
+    Layout = "_AdminLayout";
+
+    var pendingCount = Model.PendingApplications?.Count() ?? 0;
+    var recentCount = Model.RecentApplications?.Count() ?? 0;
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/Admin/applications.css"
+          asp-append-version="true" />
+}
+
+<div class="applications-page">
+
+    <!-- Page Header -->
+    <section class="applications-page-header">
+
+        <div>
+            <span class="page-eyebrow">
+                <i class="bi bi-person-lines-fill"></i>
+                ADMIN MANAGEMENT
+            </span>
+
+            <h1>Coach Applications</h1>
+
+            <p>
+                Review applications, verify qualifications
+                and manage new coach registrations.
+            </p>
+        </div>
+
+        <div class="applications-header-icon">
+            <i class="bi bi-file-earmark-person"></i>
+        </div>
+
+    </section>
+
+
+    <!-- Summary -->
+    <section class="applications-summary">
+
+        <div class="summary-card">
+            <div class="summary-icon pending-summary-icon">
+                <i class="bi bi-hourglass-split"></i>
+            </div>
+
+            <div>
+                <span>Pending Applications</span>
+                <h3>@pendingCount</h3>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon recent-summary-icon">
+                <i class="bi bi-clock-history"></i>
+            </div>
+
+            <div>
+                <span>Recent Applications</span>
+                <h3>@recentCount</h3>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- Pending Applications -->
+    <section class="applications-section">
+
+        <div class="section-header">
+
+            <div class="section-heading-content">
+                <div class="section-heading-icon pending-heading-icon">
+                    <i class="bi bi-hourglass-split"></i>
+                </div>
+
+                <div>
+                    <h2>Pending Applications</h2>
+                    <p>
+                        Review and evaluate applications waiting for approval.
+                    </p>
+                </div>
+            </div>
+
+            <span class="section-count pending-count">
+                @pendingCount Pending
+            </span>
+
+        </div>
+
+
+        @if (Model.PendingApplications != null &&
+             Model.PendingApplications.Any())
+        {
+            <div class="pending-applications-list">
+
+                @foreach (var application in Model.PendingApplications)
+                {
+                    <article class="application-card">
+
+                        <!-- Applicant Header -->
+                        <div class="application-card-header">
+
+                            <div class="applicant-info">
+
+                                <div class="applicant-avatar">
+                                    <i class="bi bi-person-fill"></i>
+                                </div>
+
+                                <div class="applicant-text">
+
+                                    <h3>@application.ApplicantName</h3>
+
+                                    <span class="applicant-email">
+                                        <i class="bi bi-envelope"></i>
+                                        @application.Email
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <span class="status-badge pending-badge">
+                                <span></span>
+                                Pending Review
+                            </span>
+
+                        </div>
+
+
+                        <!-- Application Details -->
+                        <div class="application-details">
+
+                            <div class="detail-item">
+
+                                <div class="detail-label">
+                                    <i class="bi bi-briefcase-fill"></i>
+                                    <span>Professional Experience</span>
+                                </div>
+
+                                <p>@application.Experience</p>
+
+                            </div>
+
+                            <div class="detail-item">
+
+                                <div class="detail-label">
+                                    <i class="bi bi-award-fill"></i>
+                                    <span>Qualifications</span>
+                                </div>
+
+                                <p>@application.Qualifications</p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Application Footer -->
+                        <div class="application-card-footer">
+
+                            <div class="application-date">
+                                <i class="bi bi-calendar3"></i>
+
+                                <span>
+                                    Submitted on
+                                    <strong>
+                                        @application.CreatedAt.ToString("dd MMM yyyy")
+                                    </strong>
+                                </span>
+                            </div>
+
+
+                            <div class="application-actions">
+
+                                @if (!string.IsNullOrWhiteSpace(application.CertificateFilePath))
+                                {
+                                    <a href="@ConstantClass.CertificationImagePath/@application.CertificateFilePath"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="certificate-btn">
+
+                                        <i class="bi bi-file-earmark-check"></i>
+                                        View Certificate
+                                        <i class="bi bi-box-arrow-up-right external-icon"></i>
+
+                                    </a>
+                                }
+
+                                <form asp-controller="Admin"
+                                      asp-action="Rejected"
+                                      method="post">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <input type="hidden"
+                                           name="id"
+                                           value="@application.Id" />
+
+                                    <button type="submit"
+                                            class="reject-btn"
+                                            onclick="return confirm('Are you sure you want to reject this application?')">
+
+                                        <i class="bi bi-x-circle"></i>
+                                        Reject Application
+
+                                    </button>
+
+                                </form>
+
+
+                                <form asp-controller="Admin"
+                                      asp-action="Approved"
+                                      method="post">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <input type="hidden"
+                                           name="id"
+                                           value="@application.Id" />
+
+                                    <button type="submit"
+                                            class="approve-btn"
+                                            onclick="return confirm('Are you sure you want to approve this application?')">
+
+                                        <i class="bi bi-check-circle"></i>
+                                        Approve Application
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+
+                <div class="empty-state-icon">
+                    <i class="bi bi-clipboard-check"></i>
+                </div>
+
+                <h3>No Pending Applications</h3>
+
+                <p>
+                    There are currently no applications waiting for review.
+                </p>
+
+            </div>
+        }
+
+    </section>
+
+
+    <!-- Recent Applications -->
+    <section class="applications-section recent-section">
+
+        <div class="section-header">
+
+            <div class="section-heading-content">
+
+                <div class="section-heading-icon recent-heading-icon">
+                    <i class="bi bi-clock-history"></i>
+                </div>
+
+                <div>
+                    <h2>Recent Applications</h2>
+                    <p>
+                        Keep track of the latest coach applications received by Gym Hub.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        @if (Model.RecentApplications != null &&
+             Model.RecentApplications.Any())
+        {
+            <div class="recent-applications-container">
+
+                <div class="table-responsive">
+
+                    <table class="recent-applications-table">
+
+                        <thead>
+                            <tr>
+                                <th>Applicant</th>
+                                <th>Email Address</th>
+                                <th>Experience</th>
+                                <th>Submitted Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var application in Model.RecentApplications)
+                            {
+                                <tr>
+
+                                    <td>
+                                        <div class="table-applicant">
+
+                                            <div class="table-avatar">
+                                                <i class="bi bi-person-fill"></i>
+                                            </div>
+
+                                            <span>
+                                                @application.ApplicantName
+                                            </span>
+
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <span class="table-email">
+                                            @application.Email
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="experience-text">
+                                            @application.Experience
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="table-date">
+                                            <i class="bi bi-calendar3"></i>
+                                            @application.CreatedAt.ToString("dd MMM yyyy")
+                                        </span>
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+        }
+        else
+        {
+            <div class="empty-state recent-empty">
+
+                <div class="empty-state-icon">
+                    <i class="bi bi-inbox"></i>
+                </div>
+
+                <h3>No Recent Applications</h3>
+
+                <p>
+                    Recent applications will appear here.
+                </p>
+
+            </div>
+        }
+
+    </section>
+
+</div>

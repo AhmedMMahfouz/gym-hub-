@@ -1,0 +1,135 @@
+﻿@using Gym_Hub.ViewModels.Coach
+@model IEnumerable<PendingSubscription>
+
+@{
+    ViewData["Title"] = "Pending Subscriptions";
+    Layout = "_CoachLayout";
+    var subscriptions = Model?.ToList() ?? new List<PendingSubscription>();
+}
+
+<link rel="stylesheet"
+      href="~/css/Coach/PendingSubscription.css"
+      asp-append-version="true" />
+
+<div class="pending-page">
+
+    <!-- Page Header -->
+    <div class="pending-header">
+        <div>
+            <span class="pending-subtitle">COACH DASHBOARD</span>
+            <h2>Pending Subscriptions</h2>
+            <p>Review and manage trainee subscription requests.</p>
+        </div>
+
+        <div class="pending-count">
+            <i class="bi bi-person-check"></i>
+            <span>@subscriptions.Count() Pending Requests</span>
+        </div>
+    </div>
+
+    <!-- Empty State -->
+    @if (!subscriptions.Any())
+    {
+        <div class="pending-empty">
+            <div class="empty-icon">
+                <i class="bi bi-inbox"></i>
+            </div>
+
+            <h5>No Pending Requests</h5>
+
+            <p>
+                You don't have any subscription requests right now.
+            </p>
+        </div>
+    }
+    else
+    {
+        <!-- Requests -->
+        <div class="pending-list">
+
+            @foreach (var subscription in subscriptions)
+            {
+                <div class="pending-card">
+
+                    <!-- Trainee Information -->
+                    <div class="trainee-info">
+
+                        <img src="@(string.IsNullOrEmpty(subscription.TraineeImageUrl)
+                             ? Url.Content("~/Assets/Image/default-profile.png")
+                             : subscription.TraineeImageUrl)"
+                             class="trainee-image"
+                             alt="Trainee Image" />
+
+                        <div class="trainee-details">
+                            <h6>@subscription.TraineeName</h6>
+                            <span>
+                                Request #@subscription.SubscriptionId
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <!-- Subscription Type -->
+                    <div class="pending-detail">
+                        <span class="detail-label">Subscription Type</span>
+
+                        <span class="subscription-type">
+                            @subscription.SubscriptionType
+                        </span>
+                    </div>
+
+                    <!-- Request Date -->
+                    <div class="pending-detail">
+                        <span class="detail-label">Request Date</span>
+
+                        <span class="detail-value">
+                            @subscription.CreatedAt.ToString("dd MMM yyyy")
+                        </span>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="pending-actions">
+
+                        <form asp-action="AcceptSubscription"
+                              asp-controller="Coach"
+                              method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden"
+                                   name="subscriptionId"
+                                   value="@subscription.SubscriptionId" />
+
+                            <button type="submit" class="approve-btn">
+                                <i class="bi bi-check-lg"></i>
+                                Approve
+                            </button>
+
+                        </form>
+
+                        <form asp-action="RejectSubscription"
+                              asp-controller="Coach"
+                              method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden"
+                                   name="subscriptionId"
+                                   value="@subscription.SubscriptionId" />
+
+                            <button type="submit" class="reject-btn">
+                                <i class="bi bi-x-lg"></i>
+                                Reject
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>

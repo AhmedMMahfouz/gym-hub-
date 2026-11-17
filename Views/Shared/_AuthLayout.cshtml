@@ -1,0 +1,137 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Gym Hub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+         rel="stylesheet">
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/Authentication/AuthLayout.css" asp-append-version="true" />
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+
+<body>
+
+    <div class="auth-page">
+
+        <!-- NAVBAR -->
+        <header class="auth-navbar">
+            <div class="auth-nav-container">
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="auth-logo">
+
+                    <i class="bi bi-activity"></i>
+
+                    <span>GYM <strong>HUB</strong></span>
+                </a>
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="auth-home-link">
+
+                    <i class="bi bi-house-door"></i>
+                    <span>Back to Home</span>
+                </a>
+
+            </div>
+        </header>
+
+        <!-- MAIN -->
+        <main class="auth-main">
+
+            <div class="auth-shell">
+
+                <!-- VISUAL PANEL -->
+                <aside class="auth-visual">
+
+                    <div class="auth-visual-overlay"></div>
+
+                    <div class="auth-visual-content">
+
+                        <span class="auth-eyebrow">
+                            YOUR FITNESS. YOUR RULES.
+                        </span>
+
+                        <h1>
+                            Stronger<br />
+                            Every <span>Day</span>
+                        </h1>
+
+
+                        <div class="auth-visual-features">
+
+                            <div>
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>Track Your Progress</span>
+                            </div>
+
+                            <div>
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>Train With Professionals</span>
+                            </div>
+
+                            <div>
+                                <i class="bi bi-check-circle-fill"></i>
+                                <span>Reach Your Goals</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="auth-visual-footer">
+                        <span>TRAIN SMARTER</span>
+                        <span>LIVE STRONGER</span>
+                    </div>
+
+                    <div class="auth-visual-decoration"></div>
+
+                </aside>
+
+                <!-- AUTH FORM -->
+                <section class="auth-content">
+
+                    <div class="auth-form-container">
+                        @RenderBody()
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="auth-footer">
+            <div class="auth-footer-content">
+
+                <p>
+                    © @DateTime.Now.Year <strong>Gym Hub</strong>.
+                    All rights reserved.
+                </p>
+
+                <span>TRAIN SMARTER. LIVE STRONGER.</span>
+
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

@@ -1,0 +1,277 @@
+﻿
+/* ==============================
+   Coach Dashboard
+============================== */
+
+.coach-dashboard {
+    padding: 35px 0 55px;
+    color: #111a35;
+}
+
+/* Header */
+
+.dashboard-header {
+    background: linear-gradient(120deg, #111a35, #2457e6);
+    border-radius: 18px;
+    padding: 38px 42px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    margin-bottom: 32px;
+}
+
+.dashboard-welcome {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+}
+
+.welcome-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #dce6ff;
+    margin-bottom: 14px;
+}
+
+.dashboard-welcome h1 {
+    font-size: 30px;
+    font-weight: 750;
+    margin-bottom: 12px;
+}
+
+.dashboard-welcome p {
+    color: #dce4ff;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.dashboard-header-icon {
+    width: 115px;
+    height: 115px;
+    border-radius: 28px;
+    background: rgba(255,255,255,.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-right: 20px;
+}
+
+    .dashboard-header-icon i {
+        font-size: 55px;
+        color: #fff;
+    }
+
+/* Statistics */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    background: #fff;
+    border: 1px solid #e8ecf3;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(17, 26, 53, .035);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 28px rgba(17, 26, 53, .08);
+    }
+
+.stat-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .stat-icon i {
+        font-size: 22px;
+    }
+
+.articles-icon {
+    background: #eef3ff;
+    color: #2457e6;
+}
+
+.trainees-icon {
+    background: #e9f8f1;
+    color: #169b62;
+}
+
+.requests-icon {
+    background: #fff4e8;
+    color: #e58a24;
+}
+
+.stat-label {
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1px;
+    color: #98a2b3;
+}
+
+.stat-card h2 {
+    font-size: 34px;
+    font-weight: 750;
+    color: #111a35;
+    margin: 0 0 7px;
+}
+
+.stat-card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.stat-card p {
+    font-size: 12px;
+    color: #8a94a6;
+    margin: 0;
+}
+
+/* Bottom Section */
+
+.dashboard-bottom {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 22px;
+}
+
+.dashboard-info-card,
+.dashboard-shortcut {
+    background: #fff;
+    border: 1px solid #e8ecf3;
+    border-radius: 16px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.dashboard-info-card {
+    background: #f8faff;
+    border-color: #eef3ff;
+}
+
+.info-icon,
+.shortcut-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 13px;
+    background: #eef3ff;
+    color: #2457e6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+}
+
+.info-content h3,
+.dashboard-shortcut h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.info-content p,
+.dashboard-shortcut p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #7b8496;
+    margin: 0;
+}
+
+.dashboard-shortcut {
+    position: relative;
+    padding-right: 55px;
+}
+
+.shortcut-link {
+    position: absolute;
+    right: 20px;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #eef3ff;
+    color: #2457e6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+    .shortcut-link:hover {
+        background: #2457e6;
+        color: #fff;
+    }
+
+/* Responsive */
+
+@media (max-width: 992px) {
+    .dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-bottom {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .coach-dashboard {
+        padding-top: 20px;
+    }
+
+    .dashboard-header {
+        padding: 27px 22px;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 23px;
+    }
+
+    .dashboard-header-icon {
+        display: none;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .stat-card {
+        padding: 22px;
+    }
+
+    .dashboard-info-card,
+    .dashboard-shortcut {
+        padding: 20px;
+    }
+}

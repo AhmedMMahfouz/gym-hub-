@@ -1,0 +1,278 @@
+﻿
+/* ==============================
+   Pending Subscriptions Page
+============================== */
+
+.pending-page {
+    padding: 35px 0;
+    min-height: 75vh;
+}
+
+/* Header */
+
+.pending-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.pending-subtitle {
+    display: block;
+    color: #2457e6;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.pending-header h2 {
+    color: #111a35;
+    font-weight: 800;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.pending-header p {
+    color: #667085;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Pending Count */
+
+.pending-count {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #eef3ff;
+    color: #2457e6;
+    padding: 12px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+    .pending-count i {
+        font-size: 17px;
+    }
+
+/* Requests List */
+
+.pending-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Request Card */
+
+.pending-card {
+    background: #ffffff;
+    border: 1px solid #e8ecf3;
+    border-radius: 16px;
+    padding: 22px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr auto;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 4px 15px rgba(17, 26, 53, 0.04);
+    transition: all 0.25s ease;
+}
+
+    .pending-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(17, 26, 53, 0.08);
+        border-color: #d5e0ff;
+    }
+
+/* Trainee */
+
+.trainee-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.trainee-image {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #eef3ff;
+}
+
+.trainee-details h6 {
+    color: #111a35;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.trainee-details span {
+    color: #98a2b3;
+    font-size: 12px;
+}
+
+/* Details */
+
+.pending-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.detail-label {
+    color: #98a2b3;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.detail-value {
+    color: #344054;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.subscription-type {
+    display: inline-block;
+    width: fit-content;
+    background: #eef3ff;
+    color: #2457e6;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Action Buttons */
+
+.pending-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+    .pending-actions form {
+        margin: 0;
+    }
+
+.approve-btn,
+.reject-btn {
+    padding: 10px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.approve-btn {
+    background: #2457e6;
+    color: #ffffff;
+    border: 1px solid #2457e6;
+}
+
+    .approve-btn:hover {
+        background: #1743c3;
+        border-color: #1743c3;
+    }
+
+.reject-btn {
+    background: #ffffff;
+    color: #dc3545;
+    border: 1px solid #f1c5ca;
+}
+
+    .reject-btn:hover {
+        background: #fff1f2;
+        border-color: #dc3545;
+    }
+
+/* Empty State */
+
+.pending-empty {
+    background: #ffffff;
+    border: 1px solid #e8ecf3;
+    border-radius: 18px;
+    padding: 65px 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(17, 26, 53, 0.04);
+}
+
+.empty-icon {
+    width: 75px;
+    height: 75px;
+    background: #eef3ff;
+    color: #2457e6;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 30px;
+}
+
+.pending-empty h5 {
+    color: #111a35;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.pending-empty p {
+    color: #98a2b3;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+    .pending-card {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .pending-actions {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 576px) {
+    .pending-page {
+        padding: 20px 0;
+    }
+
+    .pending-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+        .pending-header h2 {
+            font-size: 23px;
+        }
+
+    .pending-card {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 18px;
+    }
+
+    .pending-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+        .pending-actions form,
+        .pending-actions button {
+            width: 100%;
+        }
+
+    .approve-btn,
+    .reject-btn {
+        padding: 11px 8px;
+    }
+}

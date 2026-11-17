@@ -1,0 +1,130 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Gym Hub</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/Trainee/Dashboard.css"
+          asp-append-version="true" />
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+
+<body>
+
+    <div class="trainee-layout">
+
+        <aside class="trainee-sidebar">
+
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <i class="bi bi-activity"></i>
+                </div>
+
+                <span>Gym <strong>Hub</strong></span>
+            </div>
+
+            <div class="sidebar-content">
+
+                <div class="sidebar-section-title">
+                    MY ACCOUNT
+                </div>
+
+                <nav class="sidebar-nav">
+
+                   
+                    @{
+                        var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+                    }
+
+                    <nav class="sidebar-nav">
+
+                        <a asp-controller="Trainee"
+                           asp-action="PersonalDetails"
+                           class="sidebar-link @(currentAction == "PersonalDetails" ? "active" : "")">
+
+                            <i class="bi bi-person-circle"></i>
+                            <span>Personal Info</span>
+                        </a>
+
+                        <a asp-controller="Trainee"
+                           asp-action="ExploreAllCoaches"
+                           class="sidebar-link @(currentAction == "ExploreAllCoaches" ? "active" : "")">
+
+                            <i class="bi bi-people"></i>
+                            <span>Explore Coaches</span>
+                        </a>
+
+                        <a asp-controller="Trainee"
+                           asp-action="TrainingPlan"
+                           class="sidebar-link @(currentAction == "TrainingPlan" ? "active" : "")">
+
+                            <i class="bi bi-clipboard2-pulse"></i>
+                            <span>Training Plan</span>
+                        </a>
+
+                        <a asp-controller="Trainee"
+                           asp-action="PersonalProgress"
+                           class="sidebar-link @(currentAction == "PersonalProgress" ? "active" : "")">
+
+                            <i class="bi bi-graph-up-arrow"></i>
+                            <span>Personal Progress</span>
+                        </a>
+
+                        <a asp-controller="Trainee"
+                           asp-action="Subscription"
+                           class="sidebar-link @(currentAction == "Subscription" ? "active" : "")">
+
+                            <i class="bi bi-credit-card"></i>
+                            <span>My Subscription</span>
+                        </a>
+
+                    </nav>
+
+
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+
+                <div class="sidebar-divider"></div>
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="sidebar-link">
+                    <i class="bi bi-house-door"></i>
+                    <span>Home</span>
+                </a>
+
+                <form asp-controller="Account"
+                      asp-action="Logout"
+                      method="post">
+
+                    <button type="submit" class="sidebar-logout">
+                        <i class="bi bi-box-arrow-right"></i>
+                        <span>Sign Out</span>
+                    </button>
+
+                </form>
+
+            </div>
+
+        </aside>
+
+        <main class="trainee-main">
+            @RenderBody()
+        </main>
+
+    </div>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

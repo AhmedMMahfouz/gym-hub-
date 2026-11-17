@@ -1,0 +1,98 @@
+﻿@{
+    ViewData["Title"] = "Check Your Email";
+    Layout = "_HomeLayout";
+}
+
+<div class="email-check-page">
+    <div class="container">
+
+        <div class="email-check-card">
+
+            <!-- Image -->
+            <div class="email-check-image">
+                <img src="https://images.unsplash.com/photo-1596526131083-e8c633c948d2?w=900&auto=format&fit=crop&q=85"
+                     alt="Check your email"
+                     loading="lazy" />
+                <div class="email-image-overlay">
+                    <span>GYM HUB</span>
+                    <h2>One Step Closer<br />To Your Goals.</h2>
+                    <p>Your fitness journey starts here.</p>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="email-check-content">
+
+                <div class="email-check-icon">
+                    <i class="bi bi-envelope-check"></i>
+                </div>
+
+                <span class="email-check-eyebrow">
+                    ONE LAST STEP
+                </span>
+
+                <h1>Check Your Email</h1>
+
+                <p class="email-check-description">
+                    Your Gym Hub account is almost ready!
+                    We've sent a confirmation link to your email address.
+                </p>
+
+                <!-- Activation Instructions -->
+                <div class="email-check-info">
+
+                    <div class="email-check-info-icon">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+
+                    <div>
+                        <h6>Activate your account</h6>
+
+                        <p>
+                            Open your inbox and click the confirmation link
+                            to activate your Gym Hub account.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Spam Note -->
+                <div class="email-check-note">
+                    <i class="bi bi-info-circle"></i>
+
+                    <span>
+                        Can't find the email? Check your spam or junk folder.
+                    </span>
+                </div>
+
+                <!-- Login Button -->
+                <a asp-controller="Account"
+                   asp-action="LogIn"
+                   class="email-check-button">
+
+                    Go to Login
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+                <p class="email-check-footer">
+                    Already confirmed your email?
+
+                    <a asp-controller="Account"
+                       asp-action="LogIn">
+                        Sign in
+                    </a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/Authentication/check-mail.css"
+          asp-append-version="true" />
+}

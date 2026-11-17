@@ -1,0 +1,151 @@
+﻿@model Gym_Hub.ViewModels.Feedback.CreateFeedbackVM
+
+@{
+    Layout = "_HomeLayout";
+    ViewData["Title"] = "Add Feedback";
+}
+
+<link rel="stylesheet" href="~/css/Feedback/AddFeedback.css"
+      asp-append-version="true" />
+
+<div class="feedback-page">
+
+    <div class="feedback-container">
+
+        <div class="feedback-breadcrumb">
+            <a asp-controller="Home" asp-action="Index">
+                <i class="bi bi-house-door"></i> Home
+            </a>
+            <i class="bi bi-chevron-right"></i>
+            <span>Add Feedback</span>
+        </div>
+
+        <div class="feedback-form-card">
+
+            <div class="feedback-icon">
+                <i class="bi bi-chat-heart"></i>
+            </div>
+
+            <div class="feedback-heading">
+                <span>YOUR OPINION MATTERS</span>
+                <h1>Share Your Feedback</h1>
+                <p>
+                    Your feedback helps our community grow.
+                    Tell us what you think about this article.
+                </p>
+            </div>
+
+            <form asp-controller="Feedback"
+                  asp-action="AddFeedback"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input asp-for="ArticleId" type="hidden" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="validation-summary"></div>
+
+                <!-- Rating -->
+                <div class="form-group rating-group">
+
+                    <label class="form-label">
+                        How would you rate this article?
+                    </label>
+
+                    <div class="star-rating">
+
+                        @for (int i = 5; i >= 1; i--)
+                        {
+                            <input type="radio"
+                                   asp-for="Stars"
+                                   value="@i"
+                                   id="star-@i" />
+
+                            <label for="star-@i"
+                                   title="@i Stars">
+                                <i class="bi bi-star-fill"></i>
+                            </label>
+                        }
+
+                    </div>
+
+                    <span asp-validation-for="Stars"
+                          class="field-error"></span>
+
+                    <div class="rating-hint">
+                        Select your rating from 1 to 5 stars
+                    </div>
+
+                </div>
+
+                <!-- Comment -->
+                <div class="form-group">
+
+                    <label asp-for="Comment" class="form-label">
+                        Your Comment
+                    </label>
+
+                    <textarea asp-for="Comment"
+                              class="feedback-textarea"
+                              rows="6"
+                              maxlength="500"
+                              placeholder="Share your thoughts about this article..."></textarea>
+
+                    <div class="textarea-footer">
+                        <span asp-validation-for="Comment"
+                              class="field-error"></span>
+
+                        <span class="character-counter">
+                            <span id="charCount">0</span>/500
+                        </span>
+                    </div>
+
+                </div>
+
+                <!-- Buttons -->
+                <div class="form-actions">
+
+                    <a asp-controller="Article"
+                       asp-action="Details"
+                       asp-route-articleid="@Model.ArticleId"
+                       class="cancel-btn">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="bi bi-send"></i>
+                        Submit Feedback
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <div class="feedback-note">
+            <i class="bi bi-shield-check"></i>
+            Your feedback will help other members make better decisions.
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        const commentInput = document.getElementById("Comment");
+        const charCount = document.getElementById("charCount");
+
+        function updateCounter() {
+            charCount.textContent = commentInput.value.length;
+        }
+
+        commentInput.addEventListener("input", updateCounter);
+
+        updateCounter();
+    </script>
+}

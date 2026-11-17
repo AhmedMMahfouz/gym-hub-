@@ -1,0 +1,220 @@
+﻿
+/* Page */
+.active-trainees-page {
+    padding: 35px 0;
+    min-height: 75vh;
+}
+
+/* Header */
+.active-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.active-subtitle {
+    color: #2457e6;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.active-header h2 {
+    color: #111a35;
+    font-weight: 800;
+    font-size: 28px;
+    margin: 8px 0;
+}
+
+.active-header p {
+    color: #667085;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Count */
+.active-count {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #eef3ff;
+    color: #2457e6;
+    padding: 12px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* List */
+.active-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Card */
+.active-card {
+    background: #fff;
+    border: 1px solid #e8ecf3;
+    border-radius: 16px;
+    padding: 22px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr auto;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 4px 15px rgba(17, 26, 53, .04);
+    transition: .25s ease;
+}
+
+    .active-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(17, 26, 53, .08);
+    }
+
+/* Trainee */
+.trainee-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.trainee-image {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #eef3ff;
+}
+
+.trainee-info h6 {
+    color: #111a35;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.trainee-phone {
+    color: #667085;
+    font-size: 12px;
+}
+
+/* Details */
+.active-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.detail-label {
+    color: #98a2b3;
+    font-size: 12px;
+}
+
+.detail-value {
+    color: #344054;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Expiry Warning */
+.expiry-warning {
+    color: #dc6b19;
+    background: #fff4e8;
+    border-radius: 7px;
+    padding: 5px 9px;
+    width: fit-content;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+    .expiry-warning i {
+        margin-right: 3px;
+    }
+
+/* Finish Button */
+.finish-btn {
+    background: #fff;
+    color: #667085;
+    border: 1px solid #e8ecf3;
+    border-radius: 9px;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+    .finish-btn:hover {
+        background: #dc3545;
+        color: #fff;
+        border-color: #dc3545;
+        box-shadow: 0 4px 12px rgba(220, 53, 69, 0.2);
+    }
+
+.active-actions form {
+    margin: 0;
+}
+
+/* Empty State */
+.active-empty {
+    background: #fff;
+    border: 1px solid #e8ecf3;
+    border-radius: 18px;
+    padding: 65px 20px;
+    text-align: center;
+}
+
+    .active-empty > i {
+        font-size: 42px;
+        color: #2457e6;
+        display: block;
+        margin-bottom: 18px;
+    }
+
+    .active-empty h5 {
+        color: #111a35;
+        font-weight: 700;
+    }
+
+    .active-empty p {
+        color: #98a2b3;
+        font-size: 14px;
+    }
+
+/* Responsive */
+@media (max-width: 1100px) {
+    .active-card {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .active-trainees-page {
+        padding: 20px 0;
+    }
+
+    .active-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+        .active-header h2 {
+            font-size: 23px;
+        }
+
+    .active-card {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 18px;
+    }
+
+    .active-actions form,
+    .finish-btn {
+        width: 100%;
+    }
+}

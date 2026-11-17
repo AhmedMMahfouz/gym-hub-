@@ -1,0 +1,443 @@
+﻿@using Gym_Hub.Setting
+@using Gym_Hub.ViewModels.Home
+
+@model HomeIndexVM
+
+@{
+    Layout = "_HomeLayout";
+    ViewData["Title"] = "Home";
+
+    var hasFewArticles = Model.Articles.TotalItems > 0
+                         && Model.Articles.TotalItems < 3;
+}
+
+<link rel="stylesheet"
+      href="~/css/Home/Index.css"
+      asp-append-version="true" />
+
+<!-- HERO -->
+<section class="gym-hero">
+
+    <div class="hero-background"></div>
+    <div class="hero-shape hero-shape-one"></div>
+    <div class="hero-shape hero-shape-two"></div>
+
+    <div class="hero-container">
+
+        <div class="hero-copy">
+
+            <span class="hero-label">
+                <i class="bi bi-lightning-fill"></i>
+                YOUR FITNESS JOURNEY STARTS HERE
+            </span>
+
+            <h1>
+                Build A Stronger
+                Version Of <span>You.</span>
+            </h1>
+
+            <p>
+                Discover expert fitness tips, training advice,
+                and everything you need to achieve your fitness goals.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   asp-fragment="articles"
+                   class="btn-primary-custom">
+
+                    Explore Articles
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+                @if (User.Identity?.IsAuthenticated != true)
+                {
+                    <a asp-controller="Account"
+                       asp-action="Register"
+                       class="btn-outline-custom">
+
+                        Join Gym Hub
+                    </a>
+                }
+
+            </div>
+
+            <div class="hero-features">
+
+                <div>
+                    <i class="bi bi-person-workspace"></i>
+                    <span>Expert Coaches</span>
+                </div>
+
+                <div>
+                    <i class="bi bi-heart-pulse-fill"></i>
+                    <span>Healthy Lifestyle</span>
+                </div>
+
+                <div>
+                    <i class="bi bi-graph-up-arrow"></i>
+                    <span>Real Progress</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="hero-bottom-decoration"></div>
+
+</section>
+
+
+<!-- HIGHLIGHTS -->
+<section class="highlights-section" id="about">
+
+    <div class="highlights-container">
+
+        <div class="highlight-item">
+            <i class="bi bi-people-fill"></i>
+
+            <div>
+                <h4>Expert Coaches</h4>
+                <p>Professional guidance</p>
+            </div>
+        </div>
+
+        <div class="highlight-item">
+            <i class="bi bi-journal-richtext"></i>
+
+            <div>
+                <h4>@Model.Articles.TotalItems</h4>
+                <p>Published Articles</p>
+            </div>
+        </div>
+
+        <div class="highlight-item">
+            <i class="bi bi-heart-pulse"></i>
+
+            <div>
+                <h4>Healthy Living</h4>
+                <p>Better everyday habits</p>
+            </div>
+        </div>
+
+        <div class="highlight-item">
+            <i class="bi bi-trophy-fill"></i>
+
+            <div>
+                <h4>Real Progress</h4>
+                <p>Achieve your goals</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ARTICLES -->
+@{
+    var hasFewArticles1 = Model.Articles.TotalItems > 0
+                         && Model.Articles.TotalItems < 3;
+}
+<section class="latest-section" id="articles">
+
+    <div class="latest-container @(hasFewArticles1 ? "few-articles-layout" : "many-articles-layout")">
+
+        <!-- ARTICLES INTRO -->
+        <div class="articles-intro @(hasFewArticles1 ? "" : "articles-intro-top")">
+
+            <span class="section-eyebrow">
+                KNOWLEDGE & INSPIRATION
+            </span>
+
+            <h2>
+                Latest <span>Articles</span>
+            </h2>
+
+            <p>
+                Explore fitness tips and expert insights
+                from our professional coaches.
+            </p>
+
+        </div>
+
+
+        <div class="articles-content">
+
+            @if (Model.Articles.Items.Any())
+            {
+                <div class="home-articles-grid">
+
+                    @foreach (var article in Model.Articles.Items)
+                    {
+                        <article class="home-article-card">
+
+                            <!-- ARTICLE IMAGE -->
+                            <div class="home-article-image">
+
+                                @if (!string.IsNullOrWhiteSpace(article.ImageUrl))
+                                {
+                                    <img src="@ConstantClass.ArticleImagePath/@article.ImageUrl"
+                                         alt="@article.Title"
+                                         loading="lazy" />
+                                }
+                                else
+                                {
+                                    <div class="article-image-placeholder">
+                                        <i class="bi bi-image"></i>
+                                    </div>
+                                }
+
+                                <span class="article-category">
+                                    FITNESS
+                                </span>
+
+                            </div>
+
+
+                            <!-- ARTICLE BODY -->
+                            <div class="home-article-body">
+
+                                <h3>@article.Title</h3>
+
+
+                                <!-- CREATED DATE AND TIME -->
+                                <div class="article-created-date">
+
+                                    <span>
+                                        <i class="bi bi-calendar3"></i>
+                                        @article.CreatedAt.ToString("dd MMM yyyy")
+                                    </span>
+
+                                    <span class="date-time-separator">•</span>
+
+                                    <span>
+                                        <i class="bi bi-clock"></i>
+                                        @article.CreatedAt.ToString("hh:mm tt")
+                                    </span>
+
+                                </div>
+
+
+                                <!-- ARTICLE CONTENT -->
+                                <p>
+                                    @(article.Content.Length > 180
+                                        ? article.Content.Substring(0, 180) + "..."
+                                        : article.Content)
+                                </p>
+
+
+                                <!-- ARTICLE FOOTER -->
+                                <div class="article-card-footer">
+
+                                    <!-- COACH INFORMATION -->
+                                    <div class="article-author">
+
+                                        <img src="@ConstantClass.ProfileImagePath/@article.CoachImageUrl"           
+                                             alt="@article.CoachName"
+                                             loading="lazy" />
+
+                                        <div>
+                                            <strong>@article.CoachName</strong>
+                                            <span>Published by Coach</span>
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- READ MORE -->
+                                    <a asp-controller="Article"
+                                       asp-action="Details"
+                                       asp-route-id="@article.ID"
+                                       class="article-read-more">
+
+                                        Read More
+                                        <i class="bi bi-arrow-right"></i>
+
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+                    }
+
+                </div>
+
+
+                <!-- PAGINATION -->
+                @if (Model.Articles.TotalPages > 1)
+                {
+                    <div class="home-pagination">
+
+                        @if (Model.Articles.HasPreviousPage)
+                        {
+                            <a asp-action="Index"
+                               asp-route-page="@(Model.Articles.CurrentPage - 1)"
+                               asp-fragment="articles">
+
+                                <i class="bi bi-chevron-left"></i>
+                            </a>
+                        }
+
+                        @for (int i = 1; i <= Model.Articles.TotalPages; i++)
+                        {
+                            <a asp-action="Index"
+                               asp-route-page="@i"
+                               asp-fragment="articles"
+                               class="@(i == Model.Articles.CurrentPage ? "selected" : "")">
+
+                                @i
+                            </a>
+                        }
+
+                        @if (Model.Articles.HasNextPage)
+                        {
+                            <a asp-action="Index"
+                               asp-route-page="@(Model.Articles.CurrentPage + 1)"
+                               asp-fragment="articles">
+
+                                <i class="bi bi-chevron-right"></i>
+                            </a>
+                        }
+
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="empty-articles">
+
+                    <i class="bi bi-journal-x"></i>
+
+                    <h3>No Articles Yet</h3>
+
+                    <p>
+                        Our coaches are preparing something useful for you.
+                    </p>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+@if (User.Identity?.IsAuthenticated != true)
+{
+    <section class="gym-cta">
+
+        <div class="cta-icon">
+            <i class="bi bi-trophy"></i>
+        </div>
+
+        <div class="cta-text">
+
+            <span>READY TO START?</span>
+
+            <h2>Your Fitness Journey Starts Today.</h2>
+
+            <p>
+                Join Gym Hub and take the first step
+                towards a healthier, stronger you.
+            </p>
+
+        </div>
+
+        <a asp-controller="Account"
+           asp-action="Register"
+           class="cta-button">
+
+            Get Started
+            <i class="bi bi-arrow-right"></i>
+
+        </a>
+
+    </section>
+}
+<!-- About Section -->
+<section class="home-about" id="about">
+    <div class="container">
+
+        <div class="about-wrapper">
+
+            <div class="about-brand">
+                <div class="about-logo">
+                    <i class="bi bi-activity"></i>
+                    <span>GYM <strong>HUB</strong></span>
+                </div>
+
+                <p class="about-description">
+                    Your fitness journey deserves the right support.
+                    Gym Hub connects you with professional coaches
+                    and helps you stay focused on your goals.
+                </p>
+            </div>
+
+            <div class="about-message">
+                <span class="about-label">KEEP MOVING FORWARD</span>
+
+                <h3>
+                    Stronger Every Day.<br />
+                    <span>Better Every Step.</span>
+                </h3>
+
+                <p>
+                    Set your goals, stay consistent, and never stop
+                    working towards the best version of yourself.
+                </p>
+            </div>
+
+            <div class="about-social">
+                <h5>Follow Our Journey</h5>
+
+                <p>Stay connected and get inspired.</p>
+
+                <div class="social-links">
+
+                    <a href="https://www.facebook.com"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Facebook">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+
+                    <a href="https://www.instagram.com"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Instagram">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+
+                    <a href="https://www.youtube.com"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="YouTube">
+                        <i class="bi bi-youtube"></i>
+                    </a>
+
+                    <a href="https://www.linkedin.com/company"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="LinkedIn">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+

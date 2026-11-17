@@ -1,0 +1,213 @@
+﻿@using Gym_Hub.Setting
+@using Gym_Hub.Validation.Article
+@model List<CoachArticleVM>
+
+@{
+    Layout = "_CoachLayout";
+    ViewData["Title"] = "My Articles";
+}
+
+<link rel="stylesheet" href="~/css/Coach/MyArticle.css" asp-append-version="true" />
+
+<div class="my-articles-page">
+
+    <!-- Header -->
+    <div class="articles-header">
+        <div>
+            <span class="page-eyebrow">COACH DASHBOARD</span>
+            <h2>My Articles</h2>
+            <p>Manage your published articles and see what your trainees think.</p>
+        </div>
+
+        <a asp-controller="Article"
+           asp-action="CreateArticle"
+           class="create-article-btn">
+            <i class="bi bi-plus-lg"></i>
+            Create New Article
+        </a>
+    </div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="empty-articles">
+            <div class="empty-icon">
+                <i class="bi bi-journal-text"></i>
+            </div>
+
+            <h4>No Articles Yet</h4>
+            <p>You haven't published any articles. Start sharing your knowledge with your trainees!</p>
+
+            <a asp-controller="Article"
+               asp-action="CreateArticle"
+               class="create-article-btn">
+                <i class="bi bi-plus-lg"></i>
+                Create Your First Article
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="articles-grid">
+
+            @foreach (var article in Model)
+            {
+                var feedbacks = article.FeedBacks ?? new List<Gym_Hub.Models.Entity.FeedBack>();
+
+                var feedbackCount = feedbacks.Count;
+
+                var averageRating = feedbackCount > 0
+                    ? feedbacks.Average(f => f.Stars)
+                    : 0;
+
+                <div class="article-card">
+
+                    <!-- Article Image -->
+                    <div class="article-image-container">
+
+                        @if (!string.IsNullOrEmpty(article.ImageUrl))
+                        {
+                            <img src="@ConstantClass.ArticleImagePath/@article.ImageUrl"
+                                 alt="@article.Title"
+                                 class="article-image" />
+                        }
+                        else
+                        {
+                            <div class="default-article-image">
+                                <i class="bi bi-journal-richtext"></i>
+                            </div>
+                        }
+
+                        <div class="feedback-count-badge">
+                            <i class="bi bi-chat-dots"></i>
+                            @feedbackCount Comments
+                        </div>
+
+                    </div>
+
+                    <!-- Article Information -->
+                    <div class="article-body">
+
+                        <h4 class="article-title">@article.Title</h4>
+
+                        <p class="article-content">
+                            @article.Content
+                        </p>
+
+                        <!-- Rating Summary -->
+                        <div class="rating-summary">
+
+                            <div class="rating-stars">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    if (i <= Math.Round(averageRating))
+                                    {
+                                        <i class="bi bi-star-fill"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="bi bi-star"></i>
+                                    }
+                                }
+                            </div>
+
+                            <span class="rating-value">
+                                @(feedbackCount > 0 ? averageRating.ToString("0.0") : "No ratings")
+                            </span>
+
+                            <span class="rating-divider"></span>
+
+                            <span class="rating-total">
+                                @feedbackCount Feedbacks
+                            </span>
+
+                        </div>
+
+                        <!-- Feedback Section -->
+                        <div class="feedback-section">
+
+                            <div class="feedback-heading">
+                                <div>
+                                    <i class="bi bi-chat-left-text"></i>
+                                    <span>Trainee Feedback</span>
+                                </div>
+
+                                <span class="feedback-total">@feedbackCount</span>
+                            </div>
+
+                            @if (feedbackCount == 0)
+                            {
+                                <div class="no-feedback">
+                                    <i class="bi bi-chat-square"></i>
+                                    <span>No feedback yet. Be the first to inspire!</span>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="feedback-list">
+
+                                    @foreach (var feedback in feedbacks.OrderByDescending(f => f.CreatedAt))
+                                    {
+                                        <div class="feedback-item">
+
+                                            <div class="feedback-top">
+
+                                                <div class="feedback-stars">
+                                                    @for (int i = 1; i <= 5; i++)
+                                                    {
+                                                        if (i <= feedback.Stars)
+                                                        {
+                                                            <i class="bi bi-star-fill"></i>
+                                                        }
+                                                        else
+                                                        {
+                                                            <i class="bi bi-star"></i>
+                                                        }
+                                                    }
+                                                </div>
+
+                                                <span class="feedback-date">
+                                                    @feedback.CreatedAt.ToString("dd MMM yyyy")
+                                                </span>
+
+                                            </div>
+
+                                            <p class="feedback-comment">
+                                                @feedback.Comment
+                                            </p>
+
+                                        </div>
+                                    }
+
+                                </div>
+                            }
+
+                        </div>
+
+                        <!-- Article Actions -->
+                        <div class="article-actions">
+
+                            <form asp-controller="Article"
+                                  asp-action="DeleteArticle"
+                                  asp-route-id="@article.ID"
+                                  method="post"
+                                  onsubmit="return confirm('Are you sure you want to delete this article? All associated feedback may also be deleted. This action cannot be undone.');">
+
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit" class="delete-article-btn">
+                                    <i class="bi bi-trash3"></i>
+                                    Delete Article
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+                </div>
+            }
+
+        </div>
+    }
+
+</div>
