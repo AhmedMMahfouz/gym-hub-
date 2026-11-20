@@ -27,4 +27,8 @@ global using Gym_Hub.Serviceses.TraineePersonalDetails;
 global using Gym_Hub.Setting.MailSetting;
 global using Gym_Hub.Validation.AccountValidation;
 
+global using Gym_Hub.ViewModels.Trainee;
+global using Microsoft.AspNetCore.WebUtilities;
+global using System.Text;
+global using Gym_Hub.Results;
 

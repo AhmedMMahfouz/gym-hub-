@@ -1,4 +1,5 @@
 ﻿@using Gym_Hub.ViewModels.Trainee
+@using Gym_Hub.Setting
 @model SubscripeToCoach
 
 @{
@@ -49,7 +50,7 @@
                     <div class="coach-profile-section">
 
                         <div class="coach-profile-image-wrapper">
-                            <img src="@Model.CoachImageUrl"
+                            <img src="@ConstantClass.ProfileImagePath/@Model.CoachImageUrl"
                                  alt="Coach Image"
                                  class="coach-profile-image" />
                         </div>

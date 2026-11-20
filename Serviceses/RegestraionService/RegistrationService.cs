@@ -1,11 +1,4 @@
-﻿using Gym_Hub.Results;
-using Gym_Hub.Serviceses.ImageService;
-using Gym_Hub.Serviceses.Interfaces;
-using Gym_Hub.Serviceses.Mail;
-using Microsoft.AspNetCore.WebUtilities;
-using System.Text;
-
-namespace Gym_Hub.Serviceses.RegestraionService
+﻿namespace Gym_Hub.Serviceses.RegestraionService
 {
     public class RegistrationService : IRegestraionService
     {

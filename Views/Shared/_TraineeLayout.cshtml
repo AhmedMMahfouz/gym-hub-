@@ -61,7 +61,12 @@
                             <i class="bi bi-people"></i>
                             <span>Explore Coaches</span>
                         </a>
-
+                        <a asp-controller="CoachApplication"
+                           asp-action="Application"
+                           class="sidebar-link @(currentAction == "Application" ? "active" : "")">
+                            <i class="bi bi-people"></i>
+                            <span>Become a Coach</span>
+                        </a>
                         <a asp-controller="Trainee"
                            asp-action="TrainingPlan"
                            class="sidebar-link @(currentAction == "TrainingPlan" ? "active" : "")">

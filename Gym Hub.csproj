@@ -31,7 +31,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="wwwroot\Assets\Image\Article\" />
     <Folder Include="wwwroot\Assets\Image\Certificates\" />
+    <Folder Include="wwwroot\Assets\Image\Default\" />
+    <Folder Include="wwwroot\Assets\Image\Users\" />
   </ItemGroup>
 
 </Project>
