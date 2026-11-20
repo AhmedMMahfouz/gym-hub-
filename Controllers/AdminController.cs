@@ -11,21 +11,15 @@ namespace Gym_Hub.Controllers
     public class AdminController : Controller
     {
         #region Di
-        private readonly AppDbContext _context;
-        private readonly UserManager<UserProfile> _usermanager;
         private readonly ICoachAppicationServices _coachAppicationServices;
         private readonly IMailServices _mailServices;
-        private readonly ITraineeServices _traineeservices;
         private readonly IAdminServices _adminServices;
 
 
-        public AdminController(AppDbContext context, UserManager<UserProfile> usermanager, ICoachAppicationServices coachAppicationServices, IMailServices mailServices, ITraineeServices traineeservices, IAdminServices adminServices)
+        public AdminController( ICoachAppicationServices coachAppicationServices, IMailServices mailServices  , IAdminServices adminServices)
         {
-            _context = context;
-            _usermanager = usermanager;
             _coachAppicationServices = coachAppicationServices;
             _mailServices = mailServices;
-            _traineeservices = traineeservices;
             _adminServices = adminServices;
         }
         #endregion

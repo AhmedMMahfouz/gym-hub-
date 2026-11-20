@@ -1,16 +1,4 @@
-﻿using Gym_Hub.Serviceses.ImageService;
-using Gym_Hub.Serviceses.Interfaces;
-using Gym_Hub.Serviceses.LogInService;
-using Gym_Hub.Serviceses.Mail;
-using Gym_Hub.Serviceses.TraineePersonalDetails;
-using Gym_Hub.ViewModels.Trainee;
-using MailKit;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.WebUtilities;
-using System.Security.Claims;
-using System.Text;
-
-namespace Gym_Hub.Controllers
+﻿namespace Gym_Hub.Controllers
 {
     public class AccountController : Controller
     {
@@ -18,7 +6,7 @@ namespace Gym_Hub.Controllers
         private readonly SignInManager<UserProfile> _signinmanager;
         private readonly IRegestraionService _regestraionservice;
         private readonly ILogInService _loginservice;
-        private readonly IValidator<RegisterationViewModel> _validator;
+        private readonly IValidator<RegisterationViewModel> _regestrationvalidator;
         private readonly IValidator<LogInViewModel> _loginvalidator;
         private readonly IValidator<UpdateTraineeDetailsViewModel> _updatetraineeprofileValidator;
         private readonly IMailServices _mailServices;
@@ -33,7 +21,7 @@ namespace Gym_Hub.Controllers
             _regestraionservice = regestraionservice;
             _mailServices = mailServices;
             _usermanager = usermanager;
-            _validator = validator;
+            _regestrationvalidator = validator;
             _loginvalidator = loginvalidator;
             _loginservice = loginservice;
             _imageservices = imageservices;
@@ -42,11 +30,6 @@ namespace Gym_Hub.Controllers
             _context = context;
         }
         #endregion
-        [Authorize]
-        public IActionResult Index()
-        {
-            return View();
-        }
         [HttpGet]
         public IActionResult Register()
         {
@@ -56,48 +39,43 @@ namespace Gym_Hub.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Register(RegisterationViewModel model)
         {
-            var Fluentvalidationresult = await _validator.ValidateAsync(model);
+            var Fluentvalidationresult = await _regestrationvalidator.ValidateAsync(model);
             if (!Fluentvalidationresult.IsValid)
             {
                 foreach (var error in Fluentvalidationresult.Errors)
                     ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
             }
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                var resultofregistration = await _regestraionservice.Register(model);
-                if (resultofregistration.Result.Succeeded)
-                {
-                    if (resultofregistration.user is not null)
-                    {
-                        var Token = await _usermanager.GenerateEmailConfirmationTokenAsync(resultofregistration.user);
-                        var EncodedToken = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(Token));
-                        var ConfirmationLink = Url.Action(action: nameof(ConfirmEmail), controller: "Account", values: new
-                        {
-                            UserId = resultofregistration.user.Id,
-                            Code = EncodedToken
-                        }, protocol: Request.Scheme);
-
-                        var body = $"""
-                                    <h2>Welcome to GymHub!</h2>
-                                    <p>Please confirm your email by clicking the link below:</p>
-                                    <a href="{ConfirmationLink}">Confirm Email</a>
-                                    """;
-                        await _mailServices.SendEmailAsync(
-                                    resultofregistration.user!.Email!,
-                                    "Confirm your GymHub account",
-                                    body);
-                        await _usermanager.AddToRoleAsync(resultofregistration.user, nameof(Roles.Trainee));
-                        return RedirectToAction("CheckYourMail");
-                    }
-                }
-                else
-                {
-                    foreach (var error in resultofregistration.Result.Errors)
-                    {
-                        ModelState.AddModelError("", error.Description);
-                    }
-                }
+               return View("Register", model);
             }
+            var resultofregistration = await _regestraionservice.Register(model);
+            if (!resultofregistration.Result.Succeeded)
+            {
+                return View("Register", model);
+            }
+            if (resultofregistration.user is not null)
+                {
+                    var Token = await _usermanager.GenerateEmailConfirmationTokenAsync(resultofregistration.user);
+                    var EncodedToken = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(Token));
+                    var ConfirmationLink = Url.Action(action: nameof(ConfirmEmail), controller: "Account", values: new
+                    {
+                        UserId = resultofregistration.user.Id,
+                        Code = EncodedToken
+                    }, protocol: Request.Scheme);
+
+                    var body = $"""
+                                <h2>Welcome to GymHub!</h2>
+                                <p>Please confirm your email by clicking the link below:</p>
+                                <a href="{ConfirmationLink}">Confirm Email</a>
+                                """;
+                    await _mailServices.SendEmailAsync(
+                                resultofregistration.user!.Email!,
+                                "Confirm your GymHub account",
+                                body);
+                    await _usermanager.AddToRoleAsync(resultofregistration.user, nameof(Roles.Trainee));
+                    return RedirectToAction("CheckYourMail");
+                }
 
             return View("Register", model);
         }

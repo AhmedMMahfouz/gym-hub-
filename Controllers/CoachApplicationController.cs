@@ -70,6 +70,7 @@ namespace Gym_Hub.Controllers
                     CreatedAt = DateTime.UtcNow,
                      Qualifications = model.Qualifications,
                      CertificateFilePath=ImagePath,
+                     Bio= model.Bio,
             };
            await  _context.CoachApplications.AddAsync(CoachApplication);
             await _context.SaveChangesAsync();
