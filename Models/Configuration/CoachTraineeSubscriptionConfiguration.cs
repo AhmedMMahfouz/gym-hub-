@@ -13,6 +13,7 @@ namespace Gym_Hub.Models.Configuration
                 .HasMaxLength(15);
             builder.Property(x => x.State).HasConversion<string>();
             builder.HasIndex(x => x.TraineeId).IsUnique().HasFilter("[State]='pending'");
+            builder.HasIndex(x => new { x.TraineeId, x.CoachId }).IsUnique().HasFilter("[State]='active'");
             builder.HasOne(c => c.Coach)
                 .WithMany(c => c.Trainees)
                 .HasForeignKey(c => c.CoachId)

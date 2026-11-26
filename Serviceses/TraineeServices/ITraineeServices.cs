@@ -7,6 +7,8 @@ namespace Gym_Hub.Serviceses.TraineePersonalDetails
         public Task<TraineeProfileViewModel> GetDEtailsAsync(int id);
         Task<List<ExploreCoachesViewModel>> GetCoachDataAsync();
         Task<bool> CheckForSubscription(int id);
+        Task<bool> CheckForActiveSubscription(int id);
+
 
     }
 }

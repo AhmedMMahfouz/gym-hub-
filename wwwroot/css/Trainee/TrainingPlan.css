@@ -1,0 +1,504 @@
+﻿
+.training-page {
+    background: #f8faff;
+    min-height: 100vh;
+    padding: 40px 5%;
+    color: #344054;
+}
+
+/* Header */
+
+.training-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(120deg, #111a35, #1c3265);
+    color: white;
+    padding: 40px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 25px rgba(17, 26, 53, 0.12);
+}
+
+.page-label,
+.section-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #2457e6;
+    margin-bottom: 10px;
+}
+
+.training-header .page-label {
+    color: #9eb8ff;
+}
+
+.training-header h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.training-header p {
+    color: #d4def5;
+    max-width: 600px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.header-icon {
+    width: 85px;
+    height: 85px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    color: #9eb8ff;
+}
+
+/* Plan Overview */
+
+.plan-overview {
+    background: white;
+    padding: 30px;
+    border: 1px solid #e8ecf3;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(17, 26, 53, 0.04);
+    margin-bottom: 40px;
+}
+
+.overview-title,
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+    .overview-title h2,
+    .section-heading h2 {
+        color: #111a35;
+        font-size: 23px;
+        font-weight: 800;
+        margin: 0;
+    }
+
+.active-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #eaf8f0;
+    color: #16834a;
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.plan-description {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    padding: 20px;
+    background: #f8faff;
+    border: 1px solid #edf1fa;
+    border-radius: 13px;
+    margin-bottom: 25px;
+}
+
+    .plan-description > i {
+        color: #2457e6;
+        font-size: 22px;
+    }
+
+    .plan-description span,
+    .date-item span {
+        display: block;
+        color: #7a8498;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 7px;
+    }
+
+    .plan-description p {
+        color: #344054;
+        margin: 0;
+        line-height: 1.7;
+    }
+
+.plan-dates {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.date-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px;
+    background: white;
+    border: 1px solid #e8ecf3;
+    border-radius: 13px;
+}
+
+.date-icon {
+    width: 43px;
+    height: 43px;
+    background: #eef3ff;
+    color: #2457e6;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 19px;
+}
+
+.date-item strong {
+    color: #111a35;
+    font-size: 14px;
+}
+
+/* Workout Schedule */
+
+.workout-section {
+    margin-top: 35px;
+}
+
+.workout-count {
+    background: #eef3ff;
+    color: #2457e6;
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.workout-days {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.day-card {
+    background: white;
+    border: 1px solid #e8ecf3;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(17, 26, 53, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+    .day-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(17, 26, 53, 0.08);
+    }
+
+.day-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 23px 25px;
+    background: #f8faff;
+    border-bottom: 1px solid #e8ecf3;
+}
+
+.day-number {
+    width: 58px;
+    height: 58px;
+    border-radius: 15px;
+    background: #2457e6;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+    .day-number span {
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .day-number strong {
+        font-size: 22px;
+        line-height: 1.2;
+    }
+
+.day-info {
+    flex: 1;
+}
+
+    .day-info h3 {
+        color: #111a35;
+        font-size: 18px;
+        font-weight: 800;
+        margin: 0 0 5px;
+    }
+
+    .day-info p {
+        color: #7a8498;
+        font-size: 13px;
+        margin: 0;
+    }
+
+.day-icon {
+    font-size: 25px;
+    color: #2457e6;
+}
+
+/* Exercises */
+
+.exercises-container {
+    padding: 25px;
+}
+
+.exercises-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+    .exercises-heading h4 {
+        color: #111a35;
+        font-size: 16px;
+        font-weight: 800;
+        margin: 0;
+    }
+
+        .exercises-heading h4 i {
+            color: #2457e6;
+            margin-right: 7px;
+        }
+
+    .exercises-heading > span {
+        color: #7a8498;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+.exercise-card {
+    border: 1px solid #e8ecf3;
+    border-radius: 13px;
+    padding: 20px;
+    margin-bottom: 15px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+    .exercise-card:last-child {
+        margin-bottom: 0;
+    }
+
+    .exercise-card:hover {
+        border-color: #c6d5ff;
+        background: #fcfdff;
+    }
+
+.exercise-title {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 20px;
+}
+
+.exercise-icon {
+    width: 43px;
+    height: 43px;
+    background: #eef3ff;
+    color: #2457e6;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.exercise-title h5 {
+    color: #111a35;
+    font-size: 16px;
+    font-weight: 800;
+    margin: 0 0 5px;
+}
+
+.exercise-title p {
+    color: #7a8498;
+    font-size: 13px;
+    margin: 0;
+}
+
+.exercise-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.stat-item {
+    background: #f8faff;
+    border: 1px solid #edf1fa;
+    border-radius: 11px;
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+    .stat-item i {
+        color: #2457e6;
+        font-size: 17px;
+    }
+
+    .stat-item span {
+        color: #7a8498;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .stat-item strong {
+        color: #111a35;
+        font-size: 15px;
+    }
+
+.exercise-notes {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    background: #eef3ff;
+    color: #344f91;
+    border-radius: 9px;
+    padding: 12px;
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+    .exercise-notes i {
+        color: #2457e6;
+        margin-top: 2px;
+    }
+
+.no-exercises,
+.empty-workouts {
+    color: #7a8498;
+    text-align: center;
+    padding: 25px;
+    background: #f8faff;
+    border-radius: 12px;
+}
+
+/* Empty State */
+
+.empty-plan {
+    background: white;
+    border: 1px solid #e8ecf3;
+    border-radius: 18px;
+    padding: 65px 25px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(17, 26, 53, 0.04);
+}
+
+.empty-icon {
+    width: 75px;
+    height: 75px;
+    border-radius: 20px;
+    background: #eef3ff;
+    color: #2457e6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin: 0 auto 20px;
+}
+
+.empty-plan h3 {
+    color: #111a35;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.empty-plan p {
+    color: #7a8498;
+    max-width: 450px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .training-page {
+        padding: 25px 4%;
+    }
+
+    .training-header {
+        padding: 27px 22px;
+    }
+
+        .training-header h1 {
+            font-size: 25px;
+        }
+
+    .header-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 30px;
+    }
+
+    .plan-overview {
+        padding: 20px;
+    }
+
+    .plan-dates {
+        grid-template-columns: 1fr;
+    }
+
+    .overview-title,
+    .section-heading {
+        align-items: flex-start;
+    }
+
+    .day-header {
+        padding: 18px;
+    }
+
+    .exercises-container {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-icon {
+        display: none;
+    }
+
+    .overview-title,
+    .section-heading {
+        flex-direction: column;
+    }
+
+    .active-badge,
+    .workout-count {
+        align-self: flex-start;
+    }
+
+    .day-icon {
+        display: none;
+    }
+
+    .exercise-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .exercise-card {
+        padding: 15px;
+    }
+}

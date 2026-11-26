@@ -10,6 +10,7 @@ namespace Gym_Hub.Controllers
     [Authorize(Roles =nameof(Roles.Trainee))]
     public class TraineeController : Controller
     {
+        #region DI
         private readonly ITraineeServices _traineeServices;
         private readonly ICoachServices _coachservices;
         private readonly UserManager<UserProfile> _usermanager;
@@ -23,10 +24,10 @@ namespace Gym_Hub.Controllers
             _coachservices = coachservices;
             _context = context;
         }
-
+        #endregion
         public IActionResult Index()
         {
-            return View("Dashboard");
+            return RedirectToAction(nameof(PersonalDetails));
         }
         [HttpGet]
         public async  Task<IActionResult> PersonalDetails()
@@ -63,7 +64,9 @@ namespace Gym_Hub.Controllers
             var traineeId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             int id = Convert.ToInt32(traineeId);
             if (!await _traineeServices.CheckForSubscription(id))
-                ModelState.AddModelError("SubscriptionType", "You Can NOt Subscripe Twice While Having Pending ");
+                ModelState.AddModelError("SubscriptionType", "You Can Not Subscripe Twice While Having Pending ");
+            if(await _traineeServices.CheckForActiveSubscription(id))
+                ModelState.AddModelError("SubscriptionType", "You Can Not Subscripe Twice While Having Active Subscription");
             if (!ModelState.IsValid)
                 return View(model);
             var application = new CoachTraineeSubscription()
@@ -79,6 +82,8 @@ namespace Gym_Hub.Controllers
             return RedirectToAction(nameof(ExploreAllCoaches));
 
         }
+
+
     }
 }
 

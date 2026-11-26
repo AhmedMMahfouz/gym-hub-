@@ -204,22 +204,32 @@ namespace Gym_Hub.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("Group")
-                        .HasColumnType("int");
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("RepsinGroup")
+                    b.Property<string>("Notes")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Repetitions")
                         .HasColumnType("int");
 
-                    b.Property<int>("TrainingPlaneID")
+                    b.Property<int>("RestSeconds")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Sets")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TrainingPlaneDayId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("TrainingPlaneID");
+                    b.HasIndex("TrainingPlaneDayId");
 
                     b.ToTable("Exsercises");
                 });
@@ -435,9 +445,6 @@ namespace Gym_Hub.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("CoachTraineeAssignmentId")
-                        .HasColumnType("int");
-
                     b.Property<int>("CoachTraineeSubscriptionId")
                         .HasColumnType("int");
 
@@ -448,14 +455,40 @@ namespace Gym_Hub.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<DateTime>("FinishAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CoachTraineeSubscriptionId");
+                    b.HasIndex("CoachTraineeSubscriptionId")
+                        .IsUnique()
+                        .HasFilter("[IsActive] = 1");
 
                     b.ToTable("TrainingPlane");
+                });
+
+            modelBuilder.Entity("Gym_Hub.Models.Entity.TrainingPlaneDay", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("DayNumber")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TrainingPlaneId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TrainingPlaneId");
+
+                    b.ToTable("TrainingPlaneDay");
                 });
 
             modelBuilder.Entity("Gym_Hub.Models.Entity.UserProfile", b =>
@@ -702,13 +735,13 @@ namespace Gym_Hub.Migrations
 
             modelBuilder.Entity("Gym_Hub.Models.Entity.Exsercise", b =>
                 {
-                    b.HasOne("Gym_Hub.Models.Entity.TrainingPlane", "plane")
+                    b.HasOne("Gym_Hub.Models.Entity.TrainingPlaneDay", "TrainingPlaneDay")
                         .WithMany("Exsercises")
-                        .HasForeignKey("TrainingPlaneID")
+                        .HasForeignKey("TrainingPlaneDayId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("plane");
+                    b.Navigation("TrainingPlaneDay");
                 });
 
             modelBuilder.Entity("Gym_Hub.Models.Entity.FeedBack", b =>
@@ -783,6 +816,17 @@ namespace Gym_Hub.Migrations
                         .IsRequired();
 
                     b.Navigation("CoachTraineeSubscription");
+                });
+
+            modelBuilder.Entity("Gym_Hub.Models.Entity.TrainingPlaneDay", b =>
+                {
+                    b.HasOne("Gym_Hub.Models.Entity.TrainingPlane", "TrainingPlane")
+                        .WithMany("TrainingPlaneDays")
+                        .HasForeignKey("TrainingPlaneId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("TrainingPlane");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<int>", b =>
@@ -872,6 +916,11 @@ namespace Gym_Hub.Migrations
                 });
 
             modelBuilder.Entity("Gym_Hub.Models.Entity.TrainingPlane", b =>
+                {
+                    b.Navigation("TrainingPlaneDays");
+                });
+
+            modelBuilder.Entity("Gym_Hub.Models.Entity.TrainingPlaneDay", b =>
                 {
                     b.Navigation("Exsercises");
                 });

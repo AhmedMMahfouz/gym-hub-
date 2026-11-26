@@ -135,29 +135,63 @@
         margin-right: 3px;
     }
 
-/* Finish Button */
-.finish-btn {
+/* Actions Container */
+.active-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+    .active-actions form {
+        margin: 0;
+    }
+
+/* Shared Action Buttons */
+.action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 155px;
+    height: 42px;
+    padding: 0 14px;
     background: #fff;
     color: #667085;
     border: 1px solid #e8ecf3;
     border-radius: 9px;
-    padding: 10px 14px;
     font-size: 12px;
     font-weight: 700;
+    font-family: inherit;
     white-space: nowrap;
+    text-decoration: none;
     cursor: pointer;
-    transition: all 0.25s ease;
+    transition: all .25s ease;
 }
 
-    .finish-btn:hover {
-        background: #dc3545;
-        color: #fff;
-        border-color: #dc3545;
-        box-shadow: 0 4px 12px rgba(220, 53, 69, 0.2);
-    }
+/* Finish Subscription - Red Hover */
+.finish-btn:hover {
+    background: #dc3545;
+    color: #fff;
+    border-color: #dc3545;
+    box-shadow: 0 4px 12px rgba(220, 53, 69, .2);
+    transform: translateY(-2px);
+}
 
-.active-actions form {
-    margin: 0;
+/* Create Training Plan - Blue Hover */
+.create-plan-btn:hover {
+    background: #2457e6;
+    color: #fff;
+    border-color: #2457e6;
+    box-shadow: 0 4px 12px rgba(36, 87, 230, .25);
+    transform: translateY(-2px);
+}
+
+/* Keep Link Styling */
+.create-plan-btn,
+.create-plan-btn:focus,
+.create-plan-btn:active {
+    text-decoration: none;
 }
 
 /* Empty State */
@@ -191,6 +225,11 @@
     .active-card {
         grid-template-columns: 1fr 1fr;
     }
+
+    .active-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+    }
 }
 
 @media (max-width: 576px) {
@@ -213,8 +252,17 @@
         padding: 18px;
     }
 
-    .active-actions form,
-    .finish-btn {
+    .active-actions {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+
+        .active-actions form {
+            width: 100%;
+        }
+
+    .action-btn {
         width: 100%;
     }
 }

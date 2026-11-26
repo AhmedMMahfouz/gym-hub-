@@ -159,6 +159,14 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHJhaW5lZVxTdWJzY3JpcGVUb0NvYWNoLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/web app training/Gym Hub/Gym Hub/Views/TrainingPlan/CreateTrainingPlane.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHJhaW5pbmdQbGFuXENyZWF0ZVRyYWluaW5nUGxhbmUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/web app training/Gym Hub/Gym Hub/Views/TrainingPlan/GetTrainingPlan.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHJhaW5pbmdQbGFuXEdldFRyYWluaW5nUGxhbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/web app training/Gym Hub/Gym Hub/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
@@ -166,7 +174,3 @@ build_metadata.AdditionalFiles.CssScope =
 [D:/web app training/Gym Hub/Gym Hub/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
-
-[D:/web app training/Gym Hub/Gym Hub/Views/Shared/_Layout.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
-build_metadata.AdditionalFiles.CssScope = b-239mw1db4v

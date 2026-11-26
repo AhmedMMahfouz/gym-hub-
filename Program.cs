@@ -1,3 +1,6 @@
+using Gym_Hub.Extensions;
+using Gym_Hub.Serviceses.TrainingPlanServices;
+
 namespace Gym_Hub
 {
     public class Program
@@ -9,34 +12,14 @@ namespace Gym_Hub
             // Add services to the container.
             builder.Services.AddControllersWithViews();
             //identity regestration 
-            builder.Services.AddIdentity<UserProfile, Role>(options =>
-            {
-                options.SignIn.RequireConfirmedEmail = true;
-                options.User.RequireUniqueEmail = true;
-                options.Lockout.MaxFailedAccessAttempts = 7;
-                options.Lockout.DefaultLockoutTimeSpan =
-                    TimeSpan.FromMinutes(1);
-                options.Lockout.AllowedForNewUsers = true;
-            })
-                .AddEntityFrameworkStores<AppDbContext>()
-                .AddDefaultTokenProviders();
+        
             builder.Services.AddDbContext<AppDbContext>
                 (op=>op.UseSqlServer(builder.Configuration.GetConnectionString("default")));
             builder.Services.AddValidatorsFromAssemblyContaining<RegistrationViewModelValidation>();
-            builder.Services.AddScoped<IRegestraionService,RegistrationService>();
             builder.Services.Configure<MailSettings>(builder.Configuration.GetSection("MailSettings"));
-            builder.Services.AddTransient<IMailServices, MailServices>();
-            builder.Services.AddScoped<ILogInService, LogInService>();
-            builder.Services.AddScoped<ICoachServices, CoachServices>();
-            builder.Services.AddScoped<ITraineeServices , TraineeServices>();
-            builder.Services.AddScoped<ImageServices>();
-            builder.Services.AddScoped<ICoachAppicationServices,CoachApplicationServices>();
-            builder.Services.AddScoped<IArticleServices, ArticleService>();
-            builder.Services.AddScoped<IFeedbackservices, Feedbackservices>();
-            builder.Services.AddScoped<IAdminServices, AdminServices>();
-
+            builder.Services.AddApplicationServices();
+            builder.Services.IdentityService(builder.Configuration);
             var app = builder.Build();
-
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
             {
@@ -44,12 +27,10 @@ namespace Gym_Hub
                 // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
                 app.UseHsts();
             }
-
             app.UseHttpsRedirection();
             app.UseRouting();
-
+            app.UseAuthentication();
             app.UseAuthorization();
-
             app.MapStaticAssets();
             app.MapControllerRoute(
                 name: "default",
