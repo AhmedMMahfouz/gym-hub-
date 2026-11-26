@@ -1,0 +1,229 @@
+﻿@model Gym_Hub.Models.Entity.TrainingPlane
+
+@{
+    ViewData["Title"] = "My Training Plan";
+  Layout= "_TraineeLayout";
+}
+
+<link rel="stylesheet"
+      href="~/css/Trainee/TrainingPlan.css"
+      asp-append-version="true" />
+
+<div class="training-page">
+
+    <div class="training-header">
+        <div>
+            <span class="page-label">MY FITNESS JOURNEY</span>
+            <h1>My Training Plan</h1>
+            <p>
+                Your personalized workout plan. Stay consistent,
+                follow your exercises, and keep making progress.
+            </p>
+        </div>
+
+        <div class="header-icon">
+            <i class="bi bi-activity"></i>
+        </div>
+    </div>
+
+    @if (Model == null)
+    {
+        <div class="empty-plan">
+            <div class="empty-icon">
+                <i class="bi bi-calendar2-x"></i>
+            </div>
+
+            <h3>No Active Training Plan</h3>
+
+            <p>
+                Your coach hasn't assigned an active training plan yet.
+                Please check again later.
+            </p>
+        </div>
+    }
+    else
+    {
+        <div class="plan-overview">
+
+            <div class="overview-title">
+                <div>
+                    <span class="section-label">YOUR CURRENT PLAN</span>
+                    <h2>Training Overview</h2>
+                </div>
+
+                <span class="active-badge">
+                    <i class="bi bi-check-circle-fill"></i>
+                    Active Plan
+                </span>
+            </div>
+
+            <div class="plan-description">
+                <i class="bi bi-card-text"></i>
+                <div>
+                    <span>Plan Description</span>
+                    <p>@Model.Description</p>
+                </div>
+            </div>
+
+            <div class="plan-dates">
+
+                <div class="date-item">
+                    <div class="date-icon">
+                        <i class="bi bi-calendar-check"></i>
+                    </div>
+                    <div>
+                        <span>Created At</span>
+                        <strong>@Model.CreatedAt.ToString("dd MMM yyyy")</strong>
+                    </div>
+                </div>
+
+                <div class="date-item">
+                    <div class="date-icon">
+                        <i class="bi bi-calendar-event"></i>
+                    </div>
+                    <div>
+                        <span>Finish Date</span>
+                        <strong>@Model.FinishAt.ToString("dd MMM yyyy")</strong>
+                    </div>
+                </div>
+
+                <div class="date-item">
+                    <div class="date-icon">
+                        <i class="bi bi-calendar-week"></i>
+                    </div>
+                    <div>
+                        <span>Training Days</span>
+                        <strong>@(Model.TrainingPlaneDays?.Count ?? 0) Days</strong>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="workout-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">YOUR WEEKLY ROUTINE</span>
+                    <h2>Workout Schedule</h2>
+                </div>
+
+                <span class="workout-count">
+                    @(Model.TrainingPlaneDays?.Count ?? 0) Workout Days
+                </span>
+            </div>
+
+            @if (Model.TrainingPlaneDays?.Any() == true)
+            {
+                <div class="workout-days">
+
+                    @foreach (var day in Model.TrainingPlaneDays.OrderBy(d => d.DayNumber))
+                    {
+                        <div class="day-card">
+
+                            <div class="day-header">
+                                <div class="day-number">
+                                    <span>DAY</span>
+                                    <strong>@day.DayNumber</strong>
+                                </div>
+@* 
+                                <div class="day-info">
+                                    <h3>Workout Day @day.DayNumber</h3>
+                                    <p>@day.Description</p>
+                                </div> *@
+
+                                <div class="day-icon">
+                                    <i class="bi bi-lightning-charge-fill"></i>
+                                </div>
+                            </div>
+
+                            <div class="exercises-container">
+
+                                <div class="exercises-heading">
+                                    <h4>
+                                        <i class="bi bi-list-check"></i>
+                                        Exercises
+                                    </h4>
+
+                                    <span>
+                                        @(day.Exsercises?.Count ?? 0) Exercises
+                                    </span>
+                                </div>
+
+                                @if (day.Exsercises?.Any() == true)
+                                {
+                                    @foreach (var exercise in day.Exsercises)
+                                    {
+                                        <div class="exercise-card">
+
+                                            <div class="exercise-title">
+                                                <div class="exercise-icon">
+                                                    <i class="bi bi-bullseye"></i>
+                                                </div>
+
+                                                <div>
+                                                    <h5>@exercise.Name</h5>
+
+                                                    @if (!string.IsNullOrWhiteSpace(exercise.Description))
+                                                    {
+                                                        <p>@exercise.Description</p>
+                                                    }
+                                                </div>
+                                            </div>
+
+                                            <div class="exercise-stats">
+
+                                                <div class="stat-item">
+                                                    <i class="bi bi-layers"></i>
+                                                    <span>Sets</span>
+                                                    <strong>@exercise.Sets</strong>
+                                                </div>
+
+                                                <div class="stat-item">
+                                                    <i class="bi bi-repeat"></i>
+                                                    <span>Reps</span>
+                                                    <strong>@exercise.Repetitions</strong>
+                                                </div>
+
+                                                <div class="stat-item">
+                                                    <i class="bi bi-stopwatch"></i>
+                                                    <span>Rest</span>
+                                                    <strong>@exercise.RestSeconds sec</strong>
+                                                </div>
+
+                                            </div>
+
+                                            @if (!string.IsNullOrWhiteSpace(exercise.Notes))
+                                            {
+                                                <div class="exercise-notes">
+                                                    <i class="bi bi-info-circle"></i>
+                                                    <span>@exercise.Notes</span>
+                                                </div>
+                                            }
+
+                                        </div>
+                                    }
+                                }
+                                else
+                                {
+                                    <p class="no-exercises">
+                                        No exercises added for this day.
+                                    </p>
+                                }
+
+                            </div>
+                        </div>
+                    }
+
+                </div>
+            }
+            else
+            {
+                <div class="empty-workouts">
+                    No workout days found in this plan.
+                </div>
+            }
+
+        </div>
+    }
+</div>

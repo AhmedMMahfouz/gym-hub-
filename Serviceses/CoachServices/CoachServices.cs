@@ -87,7 +87,7 @@ namespace Gym_Hub.Serviceses.CoachServices
                     PhoneNumber = x.Trainee.PhoneNumber,
                     StartSubscription = x.StartDate,
                     EndSubscription = x.EndDate,
-                    SubscriptionId=x.Id
+                      SubscriptionId  =x.Trainee.UserProfileId
                 }).ToListAsync();
         }
         public async Task<FinishSubscriptionVM> FinishSubscriptionAsync(int coachId, int subscriptionId)
@@ -122,5 +122,16 @@ namespace Gym_Hub.Serviceses.CoachServices
             };
             return Coachdashboard;
         }
+        public async Task<int> CheckSubscriptionAsync(int TraineeId, int coachId)
+        {
+
+            var subscription = await _appDbContext.CoachTraineeSubscriptions
+                .Where(x => x.CoachId == coachId)
+                .Where(x => x.TraineeId == TraineeId)
+                .Where(x => x.State == SubscriptionStatue.active)
+                .FirstOrDefaultAsync();
+            return subscription?.Id ?? 0;
+        }
+
     }
 }

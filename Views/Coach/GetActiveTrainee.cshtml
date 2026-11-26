@@ -122,26 +122,41 @@
                         }
                     </div>
 
-                    <!-- Finish Subscription -->
-                    <form asp-controller="Coach"
-                          asp-action="FinishSubscription"
-                          method="post"
-                          onsubmit="return confirm('⚠️ Warning! Are you sure you want to finish this trainee subscription? This action cannot be undone.');">
+                    <div class="active-actions">
 
-                        @Html.AntiForgeryToken()
+                        <a asp-controller="TrainingPlan"
+                           asp-action="CreateTrainingPlane"
+                           asp-route-traineeId="@trainee.SubscriptionId"
+                           class="action-btn create-plan-btn">
 
-                        <input type="hidden"
-                               name="subscriptionId"
-                               value="@trainee.SubscriptionId" />
+                            <i class="bi bi-clipboard2-plus"></i>
+                            Create Training Plan
+                        </a>
+                        <!-- Finish Subscription -->
+                        <form asp-controller="Coach"
+                              asp-action="FinishSubscription"
+                              method="post"
+                              onsubmit="return confirm('⚠️ Warning! Are you sure you want to finish this trainee subscription? This action cannot be undone.');">
 
-                        <button type="submit" class="finish-btn">
-                            <i class="bi bi-x-circle"></i>
-                            Finish Subscription
-                        </button>
+                            @Html.AntiForgeryToken()
 
-                    </form>
+                            <input type="hidden"
+                                   name="subscriptionId"
+                                   value="@trainee.SubscriptionId" />
 
+                            <button type="submit" class="action-btn finish-btn">
+                                <i class="bi bi-x-circle"></i>
+                                Finish Subscription
+                            </button>
+                        </form>
+
+                        <!-- Create Training Plan -->
+                       
+
+                    </div>
                 </div>
+                
+
             }
 
         </div>

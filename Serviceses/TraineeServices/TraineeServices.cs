@@ -48,6 +48,13 @@ namespace Gym_Hub.Serviceses.TraineePersonalDetails
                  .FirstOrDefaultAsync();
             return applicationforuser is null;
         }
+        public async Task<bool> CheckForActiveSubscription(int id)
+        {
+            var applicationforuser = await _context.CoachTraineeSubscriptions.Where(x => x.TraineeId == id)
+                 .Where(x => x.State == SubscriptionStatue.active)
+                 .FirstOrDefaultAsync();
+            return applicationforuser is not null;
+        }
 
 
 

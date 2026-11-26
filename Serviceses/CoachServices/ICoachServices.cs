@@ -12,7 +12,7 @@ namespace Gym_Hub.Serviceses.CoachServices
         Task<List<CoachActiveTrainee>> GetActiveTraineeASync(int CoachId);
         Task<FinishSubscriptionVM> FinishSubscriptionAsync(int coachId, int subscriptionId);
         Task<CoachDashboardVM> DashboardInfoAsync(int CoachId);
-
+        Task<int> CheckSubscriptionAsync(int TraineeId, int coachId);
 
 
 

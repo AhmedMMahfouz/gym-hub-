@@ -1,0 +1,363 @@
+﻿@model Gym_Hub.ViewModels.Coach.CreateTrainingPlaneVIewModel
+
+@{
+    ViewData["Title"] = "Create Training Plan";
+    Layout = "_CoachLayout";
+}
+
+<link rel="stylesheet"
+      href="~/css/Coach/CreateTrainingPlan.css"
+      asp-append-version="true" />
+
+<div class="training-page">
+    <div class="training-heading">
+        <div class="heading-icon">
+            <i class="bi bi-clipboard2-pulse"></i>
+        </div>
+        <div>
+            <span class="heading-label">COACH WORKSPACE</span>
+            <h2>Create Training Plan</h2>
+            <p>Build a personalized 5-day workout schedule.</p>
+        </div>
+    </div>
+
+    <form asp-controller="TrainingPlan"
+          asp-action="CreateTrainingPlane"
+          method="post"
+          id="trainingPlanForm">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" asp-for="SubscriptionId" />
+
+        <div asp-validation-summary="ModelOnly"
+             class="validation-summary"></div>
+
+        <!-- PLAN INFORMATION -->
+        <section class="plan-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-number">01</span>
+                    <h4>Plan Information</h4>
+                </div>
+                <span class="section-hint">Basic details</span>
+            </div>
+
+            <div class="field-group">
+                <label asp-for="Description">Plan Description</label>
+
+                <textarea asp-for="Description"
+                          class="form-control"
+                          rows="3"
+                          placeholder="Describe the goal of this weekly plan..."></textarea>
+
+                <span asp-validation-for="Description"
+                      class="field-error"></span>
+            </div>
+        </section>
+
+        <!-- WEEKLY SCHEDULE -->
+        <section class="schedule-section">
+
+            <div class="section-heading schedule-heading">
+                <div>
+                    <span class="section-number">02</span>
+                    <h4>Weekly Schedule</h4>
+                    <p>Organize the trainee's exercises throughout the week.</p>
+                </div>
+
+                <span class="days-counter" id="daysCounter">5 / 5 Days</span>
+            </div>
+
+            <div id="daysContainer"></div>
+
+            <button type="button"
+                    class="add-day-button"
+                    id="addDayButton">
+                <i class="bi bi-plus-circle"></i>
+                Add Training Day
+            </button>
+
+        </section>
+
+        <!-- SUBMIT -->
+        <div class="form-actions">
+            <a asp-action="Index" class="cancel-button">
+                Cancel
+            </a>
+
+            <button type="submit" class="submit-button">
+                <i class="bi bi-check2-circle"></i>
+                Create Training Plan
+            </button>
+        </div>
+
+    </form>
+</div>
+
+<script>
+    const daysContainer = document.getElementById("daysContainer");
+    const addDayButton = document.getElementById("addDayButton");
+    const daysCounter = document.getElementById("daysCounter");
+
+    const maxDays = 5;
+
+    function updateIndexes() {
+
+        const days = daysContainer.querySelectorAll(".day-card");
+
+        days.forEach((day, dayIndex) => {
+
+            day.querySelector(".day-title").textContent =
+                `Day ${dayIndex + 1}`;
+
+            day.querySelectorAll("[data-field]").forEach(input => {
+
+                const field = input.dataset.field;
+
+                input.name = `Days[${dayIndex}].${field}`;
+                input.id = `Days_${dayIndex}__${field}`;
+            });
+
+            const exercises = day.querySelectorAll(".exercise-card");
+
+            exercises.forEach((exercise, exerciseIndex) => {
+
+                exercise.querySelectorAll("[data-field]").forEach(input => {
+
+                    const field = input.dataset.field;
+
+                    input.name =
+                        `Days[${dayIndex}].Exercises[${exerciseIndex}].${field}`;
+
+                    input.id =
+                        `Days_${dayIndex}__Exercises_${exerciseIndex}__${field}`;
+                });
+
+                exercise.querySelector(".exercise-number").textContent =
+                    `Exercise ${exerciseIndex + 1}`;
+            });
+        });
+
+        daysCounter.textContent = `${days.length} / ${maxDays} Days`;
+
+        addDayButton.disabled = days.length >= maxDays;
+    }
+
+    function createExercise(dayCard) {
+
+        const exercisesContainer =
+            dayCard.querySelector(".exercises-container");
+
+        const exerciseIndex =
+            exercisesContainer.querySelectorAll(".exercise-card").length;
+
+        const exercise = document.createElement("div");
+
+        exercise.className = "exercise-card";
+
+        exercise.innerHTML = `
+                <div class="exercise-heading">
+                    <span class="exercise-number">Exercise ${exerciseIndex + 1}</span>
+
+                    <button type="button"
+                            class="remove-button remove-exercise">
+                        <i class="bi bi-trash3"></i>
+                        Remove
+                    </button>
+                </div>
+
+                <div class="exercise-grid">
+
+                    <div class="field-group full-field">
+                        <label>Exercise Name</label>
+                        <input type="text"
+                               class="form-control"
+                               data-field="Name"
+                               maxlength="100"
+                               required
+                               placeholder="e.g. Bench Press" />
+                    </div>
+
+                    <div class="field-group full-field">
+                        <label>Exercise Description</label>
+                        <textarea class="form-control"
+                                  data-field="Description"
+                                  maxlength="700"
+                                  rows="2"
+                                  required
+                                  placeholder="Describe how to perform the exercise..."></textarea>
+                    </div>
+
+                    <div class="field-group">
+                        <label>Sets</label>
+                        <input type="number"
+                               class="form-control"
+                               data-field="Sets"
+                               min="1"
+                               max="5"
+                               required
+                               value="3" />
+                        <small>Between 1 and 5</small>
+                    </div>
+
+                    <div class="field-group">
+                        <label>Repetitions</label>
+                        <input type="number"
+                               class="form-control"
+                               data-field="Repetitions"
+                               min="5"
+                               max="12"
+                               required
+                               value="10" />
+                        <small>Between 5 and 12</small>
+                    </div>
+
+                    <div class="field-group">
+                        <label>Rest (Seconds)</label>
+                        <input type="number"
+                               class="form-control"
+                               data-field="RestSeconds"
+                               min="30"
+                               max="90"
+                               required
+                               value="60" />
+                        <small>Between 30 and 90 seconds</small>
+                    </div>
+
+                    <div class="field-group full-field">
+                        <label>Notes <span class="optional-label">Optional</span></label>
+                        <textarea class="form-control"
+                                  data-field="Notes"
+                                  maxlength="500"
+                                  rows="2"
+                                  placeholder="Additional instructions..."></textarea>
+                    </div>
+
+                </div>
+            `;
+
+        exercisesContainer.appendChild(exercise);
+
+        updateIndexes();
+    }
+
+    function createDay() {
+
+        const dayCard = document.createElement("div");
+
+        dayCard.className = "day-card";
+
+        dayCard.innerHTML = `
+                <div class="day-header">
+
+                    <div class="day-title-wrapper">
+                        <span class="day-icon">
+                            <i class="bi bi-calendar-week"></i>
+                        </span>
+
+                        <h5 class="day-title">Day</h5>
+                    </div>
+
+                    <button type="button"
+                            class="remove-button remove-day">
+                        <i class="bi bi-trash3"></i>
+                        Remove Day
+                    </button>
+
+                </div>
+
+                <div class="field-group">
+                    <label>Day Description</label>
+                    <input type="text"
+                           class="form-control day-description"
+                           data-field="Description"
+                           maxlength="100"
+                           required
+                           placeholder="e.g. Chest & Triceps Day" />
+                </div>
+
+                <div class="exercises-header">
+                    <h6>Exercises</h6>
+                    <span>Workout details</span>
+                </div>
+
+                <div class="exercises-container"></div>
+
+                <button type="button"
+                        class="add-exercise-button">
+                    <i class="bi bi-plus-lg"></i>
+                    Add Exercise
+                </button>
+            `;
+
+        daysContainer.appendChild(dayCard);
+
+        updateIndexes();
+    }
+
+    addDayButton.addEventListener("click", () => {
+
+        if (daysContainer.querySelectorAll(".day-card").length >= maxDays)
+            return;
+
+        createDay();
+    });
+
+    daysContainer.addEventListener("click", event => {
+
+        const removeDay = event.target.closest(".remove-day");
+        const removeExercise = event.target.closest(".remove-exercise");
+        const addExercise = event.target.closest(".add-exercise-button");
+
+        if (removeDay) {
+
+            removeDay.closest(".day-card").remove();
+            updateIndexes();
+        }
+
+        if (removeExercise) {
+
+            removeExercise.closest(".exercise-card").remove();
+            updateIndexes();
+        }
+
+        if (addExercise) {
+
+            const dayCard = addExercise.closest(".day-card");
+            createExercise(dayCard);
+        }
+    });
+
+    // Start with five days
+    for (let i = 0; i < maxDays; i++) {
+        createDay();
+    }
+
+    // Start with one exercise in each day
+    daysContainer.querySelectorAll(".day-card").forEach(day => {
+        createExercise(day);
+    });
+
+    document.getElementById("trainingPlanForm")
+        .addEventListener("submit", function(event) {
+
+            const days = daysContainer.querySelectorAll(".day-card");
+
+            if (days.length !== 5) {
+                event.preventDefault();
+                alert("Your training plan must contain exactly 5 days.");
+                return;
+            }
+
+            const emptyExerciseDay = Array.from(days).some(day =>
+                day.querySelectorAll(".exercise-card").length === 0
+            );
+
+            if (emptyExerciseDay) {
+                event.preventDefault();
+                alert("Please add at least one exercise to every day.");
+            }
+        });
+
+</script>

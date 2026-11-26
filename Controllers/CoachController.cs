@@ -1,6 +1,8 @@
-﻿namespace Gym_Hub.Controllers
+﻿using Gym_Hub.ViewModels.Coach;
+
+namespace Gym_Hub.Controllers
 {
-    [Authorize(Roles =nameof(Roles.Coach))]
+    [Authorize(Roles = nameof(Roles.Coach))]
     public class CoachController : Controller
     {
         #region DI
@@ -15,7 +17,7 @@
         public async Task<IActionResult> Index()
         {
             var coachid = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            if (!int .TryParse(coachid,out int CoachID))
+            if (!int.TryParse(coachid, out int CoachID))
                 return Unauthorized();
             var dashboard = await _coachservices.DashboardInfoAsync(CoachID);
             return View(dashboard);
@@ -37,14 +39,14 @@
             var CoachId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             if (!int.TryParse(CoachId, out int coachIdint))
                 return Unauthorized();
-            var Subscriptionapplication=await _coachservices.GetAllPendingSubscriptionAsync(coachIdint);
+            var Subscriptionapplication = await _coachservices.GetAllPendingSubscriptionAsync(coachIdint);
             return View(Subscriptionapplication);
         }
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> AcceptSubscription(int subscriptionId)
         {
-            var result=await _coachservices.AcceptSubscriptionAsync(subscriptionId);
+            var result = await _coachservices.AcceptSubscriptionAsync(subscriptionId);
             if (!result)
                 return NotFound();
             return RedirectToAction(nameof(GetAllPendingSubscription));
@@ -53,7 +55,7 @@
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> RejectSubscription(int subscriptionId)
         {
-            var result=await _coachservices.RejectSubscriptionAsync(subscriptionId);
+            var result = await _coachservices.RejectSubscriptionAsync(subscriptionId);
             if (!result)
                 return NotFound();
             return RedirectToAction(nameof(GetAllPendingSubscription));
@@ -64,7 +66,7 @@
             var CoachId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             if (!int.TryParse(CoachId, out int coachIdint))
                 return Unauthorized();
-            var trainees= await  _coachservices.GetActiveTraineeASync(coachIdint);
+            var trainees = await _coachservices.GetActiveTraineeASync(coachIdint);
             return View(trainees);
         }
         [HttpPost]
@@ -89,14 +91,15 @@
             TempData["Success"] = "Subscription finished successfully.";
             //can send email here to user but 
             await _mailservices.SendEmailAsync(result.Email, "Your Subscription ", "Your Subscription is Noe Finish You Can ReSubscribe");
-            
+
             return RedirectToAction(nameof(GetActiveTrainee));
         }
-        //public async Task<IActionResult> CreateTrainingPlane()
-        //{
 
-        //}
         
 
-    }
+        //[HttpPost]
+        //[ValidateAntiForgeryToken]
+        //public async Task<IActionResult> CreatePlain(int subscriptionId, string plan)
+
+    } 
 }
