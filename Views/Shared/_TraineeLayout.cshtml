@@ -43,10 +43,7 @@
                     MY ACCOUNT
                 </div>
 
-                <nav class="sidebar-nav">
-
-                   
-                    @{
+                @{
                         var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
                     }
 
@@ -75,7 +72,7 @@
                         </a>
                         <a asp-controller="TrainingPlan"
                            asp-action="GetTrainingPlan"
-                           class="sidebar-link @(currentAction == "GeTrainingPlan" ? "active" : "")">
+                           class="sidebar-link @(currentAction == "GetTrainingPlan" ? "active" : "")">
 
                             <i class="bi bi-clipboard2-pulse"></i>
                             <span>Training Plan</span>
@@ -98,9 +95,6 @@
                         </a>
 
                     </nav>
-
-
-                </nav>
             </div>
 
             <div class="sidebar-footer">
