@@ -2,17 +2,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>@ViewData["Title"] - Gym Hub</title>
 
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet"
           href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" />
 
     <link rel="stylesheet"
           href="~/css/Trainee/Dashboard.css"
           asp-append-version="true" />
+
+    <link rel="stylesheet" href="~/css/responsive-overrides.css" asp-append-version="true" />
 
     @await RenderSectionAsync("Styles", required: false)
 </head>
@@ -37,10 +43,7 @@
                     MY ACCOUNT
                 </div>
 
-                <nav class="sidebar-nav">
-
-                   
-                    @{
+                @{
                         var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
                     }
 
@@ -69,7 +72,7 @@
                         </a>
                         <a asp-controller="TrainingPlan"
                            asp-action="GetTrainingPlan"
-                           class="sidebar-link @(currentAction == "GeTrainingPlan" ? "active" : "")">
+                           class="sidebar-link @(currentAction == "GetTrainingPlan" ? "active" : "")">
 
                             <i class="bi bi-clipboard2-pulse"></i>
                             <span>Training Plan</span>
@@ -92,9 +95,6 @@
                         </a>
 
                     </nav>
-
-
-                </nav>
             </div>
 
             <div class="sidebar-footer">
