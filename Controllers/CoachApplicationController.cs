@@ -1,13 +1,4 @@
-﻿using AspNetCoreGeneratedDocument;
-using Gym_Hub.Serviceses.ImageService;
-using Gym_Hub.Serviceses.Mail;
-using Gym_Hub.Setting;
-using Gym_Hub.ViewModels.CoachApplications;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using System.Security.Claims;
-
-namespace Gym_Hub.Controllers
+﻿namespace Gym_Hub.Controllers
 {
     public class CoachApplicationController : Controller     
     {

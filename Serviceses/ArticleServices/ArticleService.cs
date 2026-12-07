@@ -140,6 +140,10 @@ namespace Gym_Hub.Serviceses.ArticleServices
             }).FirstOrDefaultAsync();
             return result;
         }
+        public async Task<List<Article>> GetAllArticlesAsync()
+        {
+            return await _context.Articles.ToListAsync();
+        }
 
     }
 }

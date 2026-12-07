@@ -1,10 +1,4 @@
-﻿using Gym_Hub.Serviceses.CoachServices;
-using Gym_Hub.Serviceses.TraineePersonalDetails;
-using Gym_Hub.ViewModels.Trainee;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using System.Security.Claims;
-
+﻿
 namespace Gym_Hub.Controllers
 {
     [Authorize(Roles =nameof(Roles.Trainee))]
@@ -83,7 +77,7 @@ namespace Gym_Hub.Controllers
 
         }
 
-
+        
     }
 }
 

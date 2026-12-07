@@ -56,6 +56,21 @@ namespace Gym_Hub.Serviceses.TraineePersonalDetails
             return applicationforuser is not null;
         }
 
+        //public async Task<List<MySubscriptionsViewModel>> GetMyActiveSubscriptionsAsync(int id)
+        //{
+        //    var subscriptions = await _context.CoachTraineeSubscriptions
+        //        .Where(x => x.TraineeId == id && x.State == SubscriptionStatue.active)
+        //        .Select(x => new MySubscriptionsViewModel
+        //        {
+        //            CoachId = x.CoachId,
+        //            CoachName = x.Coach.UserProfile.FullName,
+        //            CoachImageUrl = x.Coach.UserProfile.ProfileImageUrl,
+        //            SubscriptionDate = x.SubscriptionDate
+        //        })
+        //        .ToListAsync();
+        //    return subscriptions;
+        //}
+
 
 
     }

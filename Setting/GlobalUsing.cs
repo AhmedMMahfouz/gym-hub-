@@ -32,3 +32,6 @@ global using Microsoft.AspNetCore.WebUtilities;
 global using System.Text;
 global using Gym_Hub.Results;
 
+global using Gym_Hub.Setting;
+global using Gym_Hub.ViewModels.CoachApplications;
+

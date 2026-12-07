@@ -11,6 +11,7 @@ namespace Gym_Hub.Serviceses.ArticleServices
         Task<bool> DeleteArticleAsync(int ArticleId);
         Task<PagedResult<CoachArticleVM>> ArticlePaginationAsync(int page = 1, int pageSize = 9);
         Task<ArticleDetailVM> DetailsAsync(int articleid);
+        Task<List<Article>> GetAllArticlesAsync();
 
 
 
