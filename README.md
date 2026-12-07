@@ -4,17 +4,6 @@ Gym Hub is a web-based gym management system built with **ASP.NET Core MVC**, **
 
 Visitors can discover the platform and read articles before registering. After creating an account, trainees can explore coaches, access their training plans, read articles, share feedback, and manage their personal profiles.
 
-## Table of Contents
-
-- [Home Page](#home-page)
-- [Trainee Features](#trainee-features)
-- [Coach Features](#coach-features)
-- [Admin Features](#admin-features)
-- [Authentication and Authorization](#authentication-and-authorization)
-- [Technologies](#technologies)
-- [Getting Started](#getting-started)
-- [Project Structure](#project-structure)
-
 ## Home Page
 
 The Home Page is the first page visitors see when they access Gym Hub. It introduces the platform, provides information about who we are, and gives visitors the opportunity to explore published articles before creating an account.
@@ -53,9 +42,9 @@ Trainees can browse the available coaches, explore their profiles, and learn mor
   <img src="ScreenShoots/ExploreCoaches.png" alt="Explore Coaches" width="80%" />
 </p>
 
-### Subscriptions and Training Plans
+### Coach Subscription Requests and Training Plans
 
-Trainees can send subscription requests to coaches and, when they have an assigned plan, view their training plan and its exercises.
+Trainees can send subscription requests to coaches. Once a coach accepts a request and the trainee becomes subscribed, the trainee can access the training plan assigned by that coach and view its exercises.
 
 <p align="center">
   <img src="ScreenShoots/GetMyTrainingPlane.png" alt="Trainee Training Plan" width="48%" />
@@ -75,12 +64,13 @@ Trainees can explore published articles and share feedback through the platform.
 
 ## Coach Features
 
-Coaches have a dedicated area to manage their coaching activities. They can:
+Coaches have a dedicated dashboard to manage their coaching activities and trainees. They can:
 
 - View their dashboard and coaching information.
 - Manage their personal details.
-- Explore their active trainees.
-- Create training plans for trainees.
+- Review incoming trainee subscription requests and accept or reject them.
+- Explore the trainees who are subscribed to them.
+- Create training plans for their trainees and add exercises to those plans.
 - Publish and manage articles.
 
 <p align="center">
@@ -93,7 +83,7 @@ Coaches have a dedicated area to manage their coaching activities. They can:
 </p>
 
 <p align="center">
-  <img src="ScreenShoots/CoachCreateTrainingPlaneForTrainee.png" alt="Create a Training Plan" width="80%" />
+  <img src="ScreenShoots/CoachCreateTrainingPlaneForTrainee.png" alt="Create a Training Plan and Add Exercises" width="80%" />
 </p>
 
 <p align="center">
@@ -103,10 +93,17 @@ Coaches have a dedicated area to manage their coaching activities. They can:
 
 ## Admin Features
 
-Administrators have access to a dedicated dashboard and management functionality. They can review coach applications and activate coaches.
+Administrators have a dedicated dashboard that provides an overview of the system through statistics, including user, coach, trainee, and active subscription counts.
+
+The admin can manage coach applications and coach accounts, including:
+
+- View system statistics for users, coaches, trainees, and active subscriptions.
+- Review coach applications and approve or reject them.
+- Activate coaches and deactivate them when needed.
+- Reactivate previously deactivated coaches.
 
 <p align="center">
-  <img src="ScreenShoots/AdminDashBoard.png" alt="Admin Dashboard" width="80%" />
+  <img src="ScreenShoots/AdminDashBoard.png" alt="Admin Dashboard and System Statistics" width="80%" />
 </p>
 
 <p align="center">
@@ -115,7 +112,7 @@ Administrators have access to a dedicated dashboard and management functionality
 </p>
 
 <p align="center">
-  <img src="ScreenShoots/AdminCanActivateCoach.png" alt="Admin Activates a Coach" width="80%" />
+  <img src="ScreenShoots/AdminCanActivateCoach.png" alt="Admin Coach Activation Management" width="80%" />
 </p>
 
 ## Authentication and Authorization
@@ -133,46 +130,9 @@ Gym Hub uses **ASP.NET Core Identity** for account management and authentication
 - **Database:** SQL Server
 - **ORM:** Entity Framework Core
 - **Authentication:** ASP.NET Core Identity
-- **Validation:** FluentValidation
+- **Validation:** FluentValidation for validating application inputs and requests.
 - **Email:** MailKit
 - **Frontend:** Razor Views, HTML, CSS, JavaScript, Bootstrap
-
-## Getting Started
-
-### Prerequisites
-
-Make sure you have the following installed:
-
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
-- SQL Server
-- Visual Studio 2022 or another IDE that supports .NET 10
-
-### Installation
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/AhmedMMahfouz/gym-hub-.git
-   cd gym-hub-
-   ```
-
-2. Configure the SQL Server connection string in your application configuration.
-
-3. Configure the email/SMTP settings required by the application so that email confirmation and password reset messages can be sent.
-
-4. Apply the Entity Framework Core migrations:
-
-   ```bash
-   dotnet ef database update
-   ```
-
-5. Run the application:
-
-   ```bash
-   dotnet run
-   ```
-
-> **Note:** Keep database credentials and email/SMTP credentials private. Do not commit real secrets to the repository.
 
 ## Project Structure
 
@@ -183,7 +143,7 @@ The project follows the ASP.NET Core MVC structure and separates application res
 - **ViewModels** – Provide data required by the views.
 - **Views** – Contain the Razor UI.
 - **Services** – Encapsulate application operations and business logic.
-- **Validation** – Contains request and model validation logic.
+- **Validation** – Contains validation logic implemented with FluentValidation.
 - **Migrations** – Contains Entity Framework Core database migrations.
 - **wwwroot** – Contains static assets such as stylesheets, scripts, and images.
 
