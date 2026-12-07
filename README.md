@@ -58,7 +58,6 @@ Trainees can browse the available coaches, explore their profiles, and learn mor
 Trainees can send subscription requests to coaches and, when they have an assigned plan, view their training plan and its exercises.
 
 <p align="center">
-  <img src="ScreenShoots/SubscriptionRequest.png" alt="Subscription Request" width="48%" />
   <img src="ScreenShoots/GetMyTrainingPlane.png" alt="Trainee Training Plan" width="48%" />
 </p>
 
