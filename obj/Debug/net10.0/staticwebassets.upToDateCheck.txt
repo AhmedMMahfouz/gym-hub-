@@ -1,11 +1,11 @@
-wwwroot\Assets\Image\Article\4cfcd17f-4592-4c48-8610-8cd18d306fad.jpg
-wwwroot\Assets\Image\Article\5a7683dc-bea6-4d0c-b91a-9a5eb006a64d.jpg
-wwwroot\Assets\Image\Article\aa1f8062-2518-4313-8526-cf569e195e9e.jpg
-wwwroot\Assets\Image\Certificates\1bef3801-db7c-45fd-b951-4318a7c21a21.jpeg
-wwwroot\Assets\Image\Certificates\995e148c-bbfe-4de0-bac5-c031773cc107.jpeg
-wwwroot\Assets\Image\Users\2253d4e4-8a38-40ce-b43a-e368245bcb06.jpeg
-wwwroot\Assets\Image\Users\25c1c863-88b3-4185-affc-56c84a75d666.jpg
+wwwroot\css\Trainee\TrainingPlan.css
+wwwroot\css\Coach\CreateTrainingPlan.css
+wwwroot\css\Coach\ActiveTrainees.css
 wwwroot\Assets\Image\Users\d324af5b-7c54-46e2-bd56-f5a08057f1d7.webp
+wwwroot\Assets\Image\Users\25c1c863-88b3-4185-affc-56c84a75d666.jpg
+wwwroot\Assets\Image\Users\2253d4e4-8a38-40ce-b43a-e368245bcb06.jpeg
+wwwroot\Assets\Image\Certificates\995e148c-bbfe-4de0-bac5-c031773cc107.jpeg
+wwwroot\Assets\Image\Certificates\1bef3801-db7c-45fd-b951-4318a7c21a21.jpeg
 wwwroot\css\Admin\applications.css
 wwwroot\css\Admin\Dashboard.css
 wwwroot\css\Admin\GetAllCoaches.css
@@ -15,8 +15,8 @@ wwwroot\css\Article\Details.css
 wwwroot\css\Authentication\AuthLayout.css
 wwwroot\css\Authentication\check-mail.css
 wwwroot\css\coach-application.css
-wwwroot\css\Coach\ActiveTrainees.css
-wwwroot\css\Coach\CreateTrainingPlan.css
+wwwroot\Assets\Image\Article\aa1f8062-2518-4313-8526-cf569e195e9e.jpg
+wwwroot\Assets\Image\Article\5a7683dc-bea6-4d0c-b91a-9a5eb006a64d.jpg
 wwwroot\css\Coach\Index.css
 wwwroot\css\Coach\Layout.css
 wwwroot\css\Coach\MyArticle.css
@@ -97,7 +97,9 @@ wwwroot\lib\jquery\dist\jquery.slim.js
 wwwroot\lib\jquery\dist\jquery.slim.min.js
 wwwroot\lib\jquery\dist\jquery.slim.min.map
 wwwroot\lib\jquery\LICENSE.txt
-wwwroot\css\Trainee\TrainingPlan.css
+wwwroot\Assets\Image\Article\4cfcd17f-4592-4c48-8610-8cd18d306fad.jpg
+wwwroot\Assets\Image\Users\295d153f-cb1d-4417-8b50-c0e31074b7e5.jpg
+wwwroot\Assets\Image\Users\3ce703e4-e014-429d-b107-191e5fb88137.jpg
 D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\jquery\LICENSE.txt
 D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\jquery\dist\jquery.slim.min.map
 D:\web app training\Gym Hub\Gym Hub\wwwroot\lib\jquery\dist\jquery.slim.min.js

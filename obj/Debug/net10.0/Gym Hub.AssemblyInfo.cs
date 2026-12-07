@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Gym Hub")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7ebee6010b8bfdddafff67b7380dd995d002a8cd")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+57498cfef2bde0a72171c8f29d7735d3d4eb578d")]
 [assembly: System.Reflection.AssemblyProductAttribute("Gym Hub")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Gym Hub")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

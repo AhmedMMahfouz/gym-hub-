@@ -80,5 +80,13 @@
             return View(ArticleWithFeedback);
         }
 
+        //[HttpGet]
+        //[Authorize(Roles = nameof(Roles.Admin))]
+        //public async Task<IActionResult> GetAllArticles()
+        //{
+        //    var articles = await _articleServices.GetAllArticlesAsync();
+        //    return View(articles);
+        //}
+
     }
 }
